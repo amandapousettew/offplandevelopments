@@ -25,7 +25,7 @@ type Props = {
   projectOpen:boolean;
   formOpen:boolean;
   completed:boolean;
-  onRequest:(choices:string[])=>void;
+  onRequest:(choices:{country:string;use:string;features:string[]})=>void;
 };
 
 export function SearchHelp({projectOpen,formOpen,completed,onRequest}:Props) {
@@ -36,6 +36,7 @@ export function SearchHelp({projectOpen,formOpen,completed,onRequest}:Props) {
   const [dismissed,setDismissed]=useState(false);
   const [editing,setEditing]=useState(false);
   const [picked,setPicked]=useState<string[]>([]);
+  const [country,setCountry]=useState("Not sure yet"),[use,setUse]=useState("Not sure yet");
   const timeLeft=useRef(interestDelay);
 
   useEffect(()=>{
@@ -46,7 +47,7 @@ export function SearchHelp({projectOpen,formOpen,completed,onRequest}:Props) {
     const visibility=()=>setVisibleTab(!document.hidden && document.hasFocus());
     const typing=()=>{
       const el=document.activeElement;
-      setEditing(Boolean(el?.closest("input,textarea,select,.projectEnquiry details[open]")));
+      setEditing(!el?.closest(".searchHelp")&&Boolean(el?.closest("input,textarea,select,.projectEnquiry details[open]")));
     };
     const storage=()=>{
       try{if(Number(localStorage.getItem(quietUntilKey))>Date.now())setDismissed(true)}catch{}
@@ -82,6 +83,7 @@ export function SearchHelp({projectOpen,formOpen,completed,onRequest}:Props) {
     <button className="helpClose" onClick={dismiss} aria-label={tr("Dismiss")}><X size={17}/></button>
     <h3>{tr("Haven’t found the right home?")}</h3>
     <p>{tr("Pick what you’d love in your new home.")}</p>
+    <div className="wishQuestions"><label className="wishQuestion">{tr("Which country?")}<select value={country} onChange={e=>setCountry(e.target.value)}>{["Not sure yet","Spain","Portugal"].map(v=><option key={v} value={v}>{tr(v)}</option>)}</select></label><label className="wishQuestion">{tr("How will you use it?")}<select value={use} onChange={e=>setUse(e.target.value)}>{["Not sure yet","Personal use only","Personal use and rental","Full-time rental","Resale"].map(v=><option key={v} value={v}>{tr(v)}</option>)}</select></label></div>
     <div className="wishTiles">{wishes.map(w=>{
       const selected=picked.includes(w.en);
       return <button type="button" className="wishTile" key={w.en} aria-pressed={selected}
@@ -89,6 +91,7 @@ export function SearchHelp({projectOpen,formOpen,completed,onRequest}:Props) {
         <img src={basePath+w.image} alt=""/><span>{tr(w.en)}</span><i aria-hidden="true">{selected?<Check size={14}/>:<Plus size={14}/>}</i>
       </button>
     })}</div>
-    <button className="pill dark" onClick={()=>{dismiss();onRequest(wishes.filter(w=>picked.includes(w.en)).map(w=>tr(w.en)))}}>{tr("Share my wish list")}{picked.length>0&&" ("+picked.length+")"}</button>
+    <div className="wishExtras">{["Near a golf course","Gym"].map(v=><label key={v}><input type="checkbox" checked={picked.includes(v)} onChange={e=>setPicked(e.target.checked?[...picked,v]:picked.filter(x=>x!==v))}/>{tr(v)}</label>)}</div>
+    <button className="pill dark" onClick={()=>{dismiss();onRequest({country,use,features:picked})}}>{tr("Share my wish list")}{picked.length>0&&" ("+picked.length+")"}</button>
   </aside>,host);
 }

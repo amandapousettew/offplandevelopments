@@ -3,7 +3,7 @@ import "leaflet/dist/leaflet.css";
 import "../app/globals.css";
 import Home from "../app/home";
 import {LanguageProvider} from "../app/language";
-import {preferredLanguage,isLanguage,pageTitles,type Language} from "../app/lang";
+import {preferredLanguage,isLanguage,descriptions,pageTitles,type Language} from "../app/lang";
 import type {Workspace} from "../app/crm-server";
 
 const savedLanguage = document.cookie.match(/(?:^|; )nieuw-language=([^;]+)/)?.[1];
@@ -14,19 +14,14 @@ for(const link of document.head.querySelectorAll<HTMLLinkElement>('link[rel="ico
   link.setAttribute("href",link.href);
 }
 const requested = new URLSearchParams(location.search).get("lang");
-const language = preferredLanguage(navigator.languages.join(","),isLanguage(requested)?requested:page.lang==="sv"?"sv":savedLanguage);
-const descriptions={
-  en:"Compare new-build homes in Spain, including Costa Blanca and Valencia. Browse project facts and find developer introductions for Dutch and Swedish estate agents.",
-  sv:"Hitta en nybyggd semesterbostad i Spanien. Jämför projekt på Costa Blanca och i Valencia, se planritningar och be om aktuella priser på svenska.",
-  nl:"Vergelijk nieuwbouwwoningen aan de Costa Blanca en in Valencia. Bekijk plattegronden en vraag naar de actuele prijs en beschikbaarheid.",
-};
+const language = preferredLanguage(navigator.languages.join(","),isLanguage(requested)?requested:page.dataset.locale&&isLanguage(page.dataset.locale)?page.dataset.locale:savedLanguage);
 function displayLanguage(lang:Language,explicit=true){
   page.lang=lang;
   document.title="OffplanDevelopments | "+pageTitles[lang];
   document.querySelector('meta[name="description"]')?.setAttribute("content",descriptions[lang]);
   const url=new URL(location.href);
-  url.pathname=basePath+(lang==="sv"?"sv/":"");
-  if(lang!=="sv"&&explicit)url.searchParams.set("lang",lang);
+  url.pathname=basePath+(lang==="en"?"":lang+"/");
+  if(lang==="en"&&explicit)url.searchParams.set("lang",lang);
   else url.searchParams.delete("lang");
   if(url.href!==location.href)history.replaceState(history.state,"",url);
   const canonical=document.querySelector<HTMLLinkElement>('link[rel="canonical"]');

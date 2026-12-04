@@ -29,7 +29,7 @@ export const areas: Record<string,Area> = {
 };
 export function normalize(value:string){return value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
 export function searchArea(query:string,town:string,region:string,country:string){
- const terms=normalize(query).replace(/spanje|spanien/g,"spain").replace(/lissabon/g,"lisbon").replace(/regio/g,"region").split(/\s+/);
+ const terms=normalize(query).replace(/spanje|spanien|espana|espagne|espanha/g,"spain").replace(/lissabon|lisbonne|lisboa/g,"lisbon").replace(/\bregio\b/g,"region").split(/\s+/);
  const area=normalize([town,region,country,areas[town].aliases||""].join(" "));
  return terms.every(term=>area.includes(term));
 }
@@ -38,7 +38,7 @@ export function distance(a:Point,b:Point,lang:Language){
  const rad=Math.PI/180;
  const h=Math.sin((b[0]-a[0])*rad/2)**2+Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin((b[1]-a[1])*rad/2)**2;
  const km=12742*Math.asin(Math.sqrt(h));
- const prefix={nl:"circa ",en:"about ",sv:"cirka "}[lang];
+ const prefix={nl:"circa ",en:"about ",sv:"cirka ",es:"aprox. ",fr:"environ ",pt:"cerca de "}[lang];
  return km<1?prefix+Math.max(100,Math.round(km*10)*100)+" m":prefix+(km<10?km.toLocaleString(lang,{minimumFractionDigits:1,maximumFractionDigits:1}):Math.round(km))+" km";
 }
 export function directions(from:Point,to:Point,mode:string){

@@ -38,6 +38,9 @@ export function readPreferences(value:unknown):ProjectPreferences{
 }
 
 function layout(rooms:number,lang:Language){
+ if(lang==="es")return `${rooms} estancias (${rooms-1} ${rooms===2?"dormitorio":"dormitorios"})`;
+ if(lang==="fr")return `${rooms} pièces (${rooms-1} ${rooms===2?"chambre":"chambres"})`;
+ if(lang==="pt")return `${rooms} divisões (${rooms-1} ${rooms===2?"quarto":"quartos"})`;
  if(lang==="sv")return rooms+" rum ("+(rooms-1)+" sovrum)";
  return lang==="nl"
   ? rooms+" kamers ("+(rooms-1)+(rooms===2?" slaapkamer)":" slaapkamers)")
@@ -63,14 +66,11 @@ function toggle<T>(values:T[], value:T, checked:boolean){
 type Props={
  projectName:string;
  preferences:ProjectPreferences;
- saved:boolean;
  onChange:(preferences:ProjectPreferences)=>void;
- onSave:()=>void;
- onViewSaved:()=>void;
  onContinue:()=>void;
 };
 
-export function ProjectEnquiry({projectName,preferences,saved,onChange,onSave,onViewSaved,onContinue}:Props){
+export function ProjectEnquiry({projectName,preferences,onChange,onContinue}:Props){
  const {lang,tr}=useLanguage();
  return <section className="projectEnquiry" aria-label={tr("Enquiry for")+" "+projectName}>
   <h3>{tr("Request information about")} {projectName}</h3>
@@ -103,7 +103,6 @@ export function ProjectEnquiry({projectName,preferences,saved,onChange,onSave,on
   </details>
   <div className="enquiryActions">
    <button type="button" className="pill dark" onClick={onContinue}>{tr("Request information")}</button>
-   <button type="button" className="pill shortlistButton" onClick={saved?onViewSaved:onSave}>{saved?tr("View shortlist"):tr("Save to shortlist")}</button>
   </div>
  </section>;
 }

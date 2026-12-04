@@ -9,6 +9,6 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: "../docs", emptyOutDir: true,
-    rollupOptions: {input: ["./index.html","./sv/index.html"].map(path=>fileURLToPath(new URL(path,import.meta.url)))},
+    rollupOptions: {input: ["./index.html","./nl/index.html","./sv/index.html","./es/index.html","./fr/index.html","./pt/index.html"].map(path=>fileURLToPath(new URL(path,import.meta.url)))},
   },
 });

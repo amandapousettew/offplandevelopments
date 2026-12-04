@@ -16,11 +16,14 @@ CONFIG = json.loads((ROOT / "app/public-site.json").read_text())
 PROJECTS = json.loads((ROOT / "app/project-data.json").read_text())
 SWEDISH = json.loads((ROOT / "app/sv.json").read_text())
 BY_SLUG = {project["slug"]: project for project in PROJECTS}
-LANGUAGES = {"en": "English", "sv": "Svenska", "nl": "Nederlands"}
-PROJECT_PREFIXES = {"en": "projects/", "sv": "sv/projekt/", "nl": "nl/projecten/"}
-MONTHS_NOVEMBER = {"en": "November", "sv": "november", "nl": "november"}
+LANGUAGES = {"en": "English", "sv": "Svenska", "nl": "Nederlands", "es":"Español", "fr":"Français", "pt":"Português"}
+MESSAGES = {l: json.loads((ROOT / f"app/{l}.json").read_text()) if l != "en" else {} for l in LANGUAGES}
+def tr(l, text):
+    return MESSAGES[l].get(text,text)
+PROJECT_PREFIXES = CONFIG["projectPrefixes"]
+MONTHS_NOVEMBER = {"en": "November", "sv": "november", "nl": "november", "es":"noviembre", "fr":"novembre", "pt":"novembro"}
 AGENT_PROJECTS = ["noa-villajoyosa", "polop-villas", "sierra-verde-finestrat"]
-URLS = [BASE, BASE + "sv/"]
+URLS = [BASE] + [BASE + l + "/" for l in LANGUAGES if l != "en"]
 
 
 def path_to(path=""):
@@ -28,8 +31,8 @@ def path_to(path=""):
 
 
 def catalogue_url(lang, *, anchor="", **params):
-    root = "sv/" if lang == "sv" else ""
-    if lang != "sv":
+    root = lang + "/" if lang != "en" else ""
+    if lang == "en":
         params["lang"] = lang
     query = "?" + urlencode(params) if params else ""
     return path_to(root + query + ("#" + anchor if anchor else ""))
@@ -37,12 +40,12 @@ def catalogue_url(lang, *, anchor="", **params):
 
 def project_path(project, lang):
     slug = project["slug"]
-    prefix = PROJECT_PREFIXES[lang] if lang == "sv" or slug in CONFIG["localizedProjects"] else PROJECT_PREFIXES["en"]
+    prefix = PROJECT_PREFIXES[lang]
     return f"{prefix}{slug}/"
 
 
 def contact_for(lang):
-    return CONFIG["team"]["potros" if lang == "nl" else "amanda"]
+    return CONFIG["team"]["amanda" if lang == "sv" else "potros"]
 
 
 def link(url, text, class_name=""):
@@ -153,12 +156,9 @@ def money(amount, lang):
 
 def project_text(project, lang):
     edited = PROJECT_COPY.get(project["slug"], {}).get(lang, {})
-    if lang == "sv":
-        fields = ("description", "bedrooms", "area", "completion", "tax", "source", "payment", "note", "tenure")
-        localized = {key: SWEDISH.get(project[key], project[key]) for key in fields}
-        title = f'{project["name"]} | {SWEDISH.get(project["type"], project["type"])} i {project["town"]}'
-        return {**project, **localized, "title": title, **edited}
-    return {**project, **edited}
+    fields = ("description", "bedrooms", "area", "completion", "tax", "source", "payment", "note", "tenure")
+    localized = {key: tr(lang,project[key]) for key in fields}
+    return {**project, **edited, **localized, "title": project["name"]+" | "+tr(lang,project["type"])+" · "+project["town"]}
 
 
 def shown_price(project, lang):
@@ -170,8 +170,8 @@ def shown_price(project, lang):
         ("nl", "Excl. VAT"): "excl. btw", ("sv", "Excl. VAT"): "exkl. moms",
         ("nl", "VAT basis to confirm"): "btw te bevestigen", ("sv", "VAT basis to confirm"): "moms att bekräfta"
     }
-    note = SWEDISH.get(project["priceNote"], project["priceNote"]) if lang == "sv" else suffixes.get((lang, project["priceNote"]), project["priceNote"])
-    price = labels["from"] + " " + money(project["price"], lang)
+    note = tr(lang, "Incl. 10% VAT" if project["priceNote"]=="Excl. 10% VAT" else project["priceNote"])
+    price = labels["from"] + " " + money(project["price"] * (1.1 if project["priceNote"]=="Excl. 10% VAT" else 1), lang)
     return price + (" · " + note if note else "")
 
 
@@ -274,7 +274,7 @@ def enquiry_form(lang, *, agent=False, project=None):
 def travel_section(project, lang):
     info = TRAVEL.get(project["slug"])
     labels = COPY[lang]["labels"]
-    if not info:
+    if not info or lang not in info["text"]:
         return section(labels["town"], paragraph(project["town"]) +
                        link(project["locationUrl"], labels["location"]))
 
@@ -355,9 +355,6 @@ def build_project(project, lang):
     title = text.get("title", f'{project["name"]} | New development in {project["town"]}')
     path = project_path(project, lang)
     actions = link("#enquiry", request, "button")
-    saved_link = catalogue_url(lang, anchor="projekt", save=project["slug"], saved=1)
-    shortlist_label = {"en": "Save to shortlist", "sv": "Spara bland favoriter", "nl": "Bewaar bij favorieten"}
-    actions += link(saved_link, shortlist_label[lang], "secondary-link")
     body = intro(project["name"], text["description"], project["town"] + " · " + project["region"], f'<div class="section-links">{actions}</div>')
     body += (f'<img class="project-photo" src="{path_to("project-images/" + project["image"] + ".webp")}" '
              f'alt="{escape(project["name"])}" fetchpriority="high">')
@@ -365,7 +362,7 @@ def build_project(project, lang):
               (labels["layout"], text["bedrooms"]), (labels["area"], text["area"]), (labels["price"], shown_price(project, lang)),
               (labels["tax"], text["tax"]), (labels["completion"], text["completion"]), (labels["status"], labels["status_value"])]
     if not residential:
-        values.append(({"en": "Ownership and use", "sv": "Ägande och användning", "nl": "Eigendom en gebruik"}[lang], text["tenure"]))
+        values.append((tr(lang,"Ownership"), text["tenure"]))
     body += section(labels["facts"], facts(values))
     source = paragraph(labels["source"] + " · " + text["source"], "meta")
     source += paragraph(labels["reviewed"] + " " + date_label(project["reviewed"], lang), "meta")
@@ -379,7 +376,7 @@ def build_project(project, lang):
         share = "mailto:?" + urlencode({"subject": project["name"], "body": BASE + path})
         enquiry_intro = paragraph(labels["role"]) + link(share, labels["share"], "secondary-link")
     body += section(request, enquiry_intro + enquiry_form(lang, project=project), "enquiry")
-    alternates = {code: project_path(project, code) for code in LANGUAGES if code != "nl" or project["slug"] in CONFIG["localizedProjects"]}
+    alternates = {code: project_path(project, code) for code in LANGUAGES }
     page(path, lang, title, text["description"], body, alternates, project)
 
 
@@ -389,10 +386,8 @@ def main():
         build_agents(lang)
         build_investments(lang)
     for project in PROJECTS:
-        build_project(project, "en")
-        build_project(project, "sv")
-        if project["slug"] in CONFIG["localizedProjects"]:
-            build_project(project, "nl")
+        for lang in LANGUAGES:
+            build_project(project, lang)
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += "".join(f"  <url><loc>{url}</loc></url>\n" for url in URLS) + "</urlset>\n"
     (OUTPUT / "sitemap.xml").write_text(sitemap, encoding="utf-8")

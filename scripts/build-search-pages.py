@@ -165,14 +165,14 @@ def shown_price(project, lang):
     labels = COPY[lang]["labels"]
     if project["price"] is None:
         return labels["on_request"]
-    suffixes = {
-        ("nl", "Excl. 10% VAT"): "excl. 10% btw", ("sv", "Excl. 10% VAT"): "exkl. 10 % moms",
-        ("nl", "Excl. VAT"): "excl. btw", ("sv", "Excl. VAT"): "exkl. moms",
-        ("nl", "VAT basis to confirm"): "btw te bevestigen", ("sv", "VAT basis to confirm"): "moms att bekräfta"
-    }
-    note = tr(lang, "Incl. 10% VAT" if project["priceNote"]=="Excl. 10% VAT" else project["priceNote"])
-    price = labels["from"] + " " + money(project["price"] * (1.1 if project["priceNote"]=="Excl. 10% VAT" else 1), lang)
-    return price + (" · " + note if note else "")
+    if project["vatBasis"] == "gross":
+        amount = project["price"]
+    elif project["vatBasis"] == "net" and project["vatRate"] is not None:
+        from decimal import Decimal, ROUND_HALF_UP
+        amount = float((Decimal(str(project["price"])) * (1 + Decimal(str(project["vatRate"])))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+    else:
+        return labels["on_request"]
+    return labels["from"] + " " + money(amount, lang) + " · " + tr(lang, "Incl. VAT")
 
 
 def date_label(value, lang):

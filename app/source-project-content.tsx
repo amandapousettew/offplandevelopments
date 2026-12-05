@@ -6,7 +6,7 @@ import {AreaGuide} from "./area-guide";
 export function SourceProjectContent({project:p,tab,openAreaGuide}:{project:(typeof projects)[number];tab:string;openAreaGuide:()=>void}){
  const {lang,tr,price,basePath}=useLanguage();
  const amount=listingPrice(p,p.price);
- const shown=amount===null?tr("Price on request"):tr("From ")+price(amount)+(p.priceNote?" · "+tr(listingPriceNote(p)):"");
+ const shown=amount===null?tr("Price on request"):tr("From ")+price(amount)+" · "+tr(listingPriceNote(p));
  const reviewed=new Intl.DateTimeFormat(lang==="en"?"en-GB":lang,{dateStyle:"long",timeZone:"UTC"}).format(new Date(p.reviewed));
  if(tab==="Area guide")return <><p><a className="textlink" href={p.locationUrl} target="_blank" rel="noreferrer">{tr("Open the developer’s project location")}</a></p><AreaGuide town={p.town}/></>;
  if(tab==="Floor plan")return p.plan?<section><h3>{tr("Floor plan from the project pack")}</h3><a href={basePath+"project-plans/"+p.plan+".png"} target="_blank" rel="noreferrer"><img className="sourcePlan" src={basePath+"project-plans/"+p.plan+".png"} alt={tr("Floor plan")+" · "+p.name}/></a><p className="fine">{tr("Open to enlarge. Confirm the exact layout and area against the contractual drawings.")}</p></section>:<p>{tr("Request the current unit floor plan from our team.")}</p>;

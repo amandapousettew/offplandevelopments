@@ -17,3 +17,5 @@ export const unitEvents=sqliteTable("crm_unit_events",{
 },t=>[uniqueIndex("unit_revision").on(t.unit,t.version)]);
 export const inventorySources=sqliteTable("inventory_sources",{project:text("project").primaryKey(),url:text("url").notNull()});
 export const importedUnits=sqliteTable("imported_units",{code:text("code").primaryKey(),project:text("project").notNull(),price:integer("price").notNull(),source:text("source").notNull(),updated:text("updated").notNull()});
+
+export const inventoryImports=sqliteTable("inventory_imports",{id:text("id").primaryKey(),project:text("project").notNull(),file:text("file").notNull(),actor:text("actor").notNull(),created:text("created").notNull(),rowCount:integer("row_count").notNull(),changes:text("changes").notNull()});

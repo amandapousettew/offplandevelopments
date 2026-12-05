@@ -22,6 +22,13 @@
       "when": 1795538599655,
       "tag": "0002_small_lila_cheney",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796505237130,
+      "tag": "0003_inventory-import-history",
+      "breakpoints": true
     }
   ]
 }

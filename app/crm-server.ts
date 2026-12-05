@@ -1,6 +1,6 @@
 import {asc,desc,eq} from "drizzle-orm";
 import {getDb} from "../db";
-import {crmAccess,referrals,unitEvents,importedUnits,inventorySources} from "../db/schema";
+import {crmAccess,referrals,unitEvents,importedUnits,inventorySources,inventoryImports} from "../db/schema";
 import {projects} from "./catalog";
 import {units,unitStates,type UnitState} from "./units";
 import type {ChatGPTUser} from "./chatgpt-auth";
@@ -23,11 +23,11 @@ export async function inventory(){
 }
 export async function workspace(user:ChatGPTUser,role:string){
  const db=getDb(),admin=role==="admin";
- const [stock,leads,members,events,sources]=await Promise.all([
+ const [stock,leads,members,events,sources,imports]=await Promise.all([
   inventory(),db.select().from(referrals).where(admin?undefined:eq(referrals.agentId,user.userId)).orderBy(desc(referrals.created)),
   admin?db.select().from(crmAccess).orderBy(asc(crmAccess.email)):[],
-  admin?db.select().from(unitEvents).orderBy(desc(unitEvents.created)):[],admin?db.select().from(inventorySources):[]
+  admin?db.select().from(unitEvents).orderBy(desc(unitEvents.created)):[],admin?db.select().from(inventorySources):[],admin?db.select().from(inventoryImports).orderBy(desc(inventoryImports.created)).limit(100):[]
  ]);
- return {stock,leads,members,events,sources,admin};
+ return {stock,leads,members,events,sources,imports,admin};
 }
 export type Workspace=Awaited<ReturnType<typeof workspace>>;

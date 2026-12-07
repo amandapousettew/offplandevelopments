@@ -3,7 +3,7 @@ import {useState} from "react";
 import type {Workspace} from "../crm-server";
 import {projects} from "../catalog";
 import {projectCode} from "../units";
-import {planStockImport} from "../stock-import";
+import {planStockImport,excelCellText} from "../stock-import";
 type Row=string[];
 export function Importer({data,lang}:{data:Workspace;lang:string}){
  const nl=lang==="nl",t=(a:string,b:string)=>nl?b:a;
@@ -14,7 +14,7 @@ export function Importer({data,lang}:{data:Workspace;lang:string}){
  const valid=planned.valid&&new Set(columns).size===3;
  async function read(f?:File){setSheets([]);setMessage("");if(!f)return;setBusy(true);try{
  if(f.size>8000000)throw Error();const excel=await import("exceljs");const w=new (excel.Workbook??excel.default.Workbook)();await w.xlsx.load(await f.arrayBuffer());
- const sheets=w.worksheets.filter(s=>s.state==="visible").map(s=>{const rows:Row[]=[];s.eachRow({includeEmpty:true},r=>{const cells:Row=[];r.eachCell((c,i)=>{const v=c.value;cells[i-1]=v&&typeof v==="object"&&"result" in v?String(v.result??""):typeof v==="number"?String(v):c.text});rows.push(Array.from({length:cells.length},(_,i)=>cells[i]||""))});return {name:s.name,rows}});setSheets(sheets);setSheet(0);setHeader(0);setColumns([0,1,2]);setFile(f.name)
+ const sheets=w.worksheets.filter(s=>s.state==="visible").map(s=>{const rows:Row[]=[];s.eachRow({includeEmpty:true},r=>{const cells:Row=[];r.eachCell((c,i)=>{cells[i-1]=excelCellText(c)});rows.push(Array.from({length:cells.length},(_,i)=>cells[i]||""))});return {name:s.name,rows}});setSheets(sheets);setSheet(0);setHeader(0);setColumns([0,1,2]);setFile(f.name)
  }catch{setMessage(t("Choose a readable .xlsx file under 8 MB.","Kies een leesbaar .xlsx-bestand kleiner dan 8 MB."))}finally{setBusy(false)}}
  async function apply(){setBusy(true);try{const r=await fetch("/api/stock-import",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({project,file,rows:changes})});if(!r.ok)throw Error();location.reload()}catch{setMessage(t("Import failed. Reload the latest inventory before trying again.","Import mislukt. Ververs eerst de voorraad."));setBusy(false)}}
  return <><h2>{t("Developer stock lists","Voorraadlijsten van ontwikkelaars")}</h2><label>{t("Project","Project")}<select value={project} onChange={e=>setProject(e.target.value)}>{projects.map(p=><option key={p.id} value={projectCode(p.name)}>{projectCode(p.name)} · {p.name}</option>)}</select></label>

@@ -1,0 +1,9 @@
+{
+  "name": "offplan-partner-portal",
+  "main": "worker.ts",
+  "compatibility_date": "2026-05-22",
+  "workers_dev": true,
+  "vars": {"ADMIN_EMAIL": "amanda.pousette.w@gmail.com", "COMPANY_ID": "offplan", "COMPANY_NAME": "OffplanDevelopments", "LOCAL_DEVELOPMENT": "true"},
+  "d1_databases": [{"binding": "DB", "database_name": "offplan-portal-local", "database_id": "00000000-0000-0000-0000-000000000001", "migrations_dir": "migrations"}],
+  "rules": [{"type": "Text", "globs": ["**/*.html"], "fallthrough": true}]
+}

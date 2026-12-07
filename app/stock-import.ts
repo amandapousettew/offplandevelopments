@@ -20,3 +20,12 @@ export function planStockImport(project:string,input:{ref:string;price:string;st
  const valid=rows.length>0&&rows.length<=200&&rows.every(r=>!r.issues.length);
  return {rows,valid,changes:valid?rows.filter(r=>r.changed).map(({ref,price,status,version})=>({ref,price,status,version})):[]};
 }
+
+// Keep numeric source values for prices, but preserve explicit zero-padded identifiers.
+export function excelCellText(cell:{value:unknown;text:string;numFmt?:string}){
+ let value=cell.value;
+ if(value&&typeof value==='object'&&('formula' in value||'sharedFormula' in value)){if(!('result' in value)||value.result===undefined||value.result===null)return '#UNRESOLVED_FORMULA';value=value.result}
+ if(typeof value==='number'){if(Number.isInteger(value)&&/^0+$/.test(cell.numFmt||''))return String(value).padStart(cell.numFmt!.length,'0');return String(value)}
+ if(value&&typeof value==='object'&&'error' in value)return String(value.error);
+ if(typeof value==='string')return value;return cell.text||'';
+}

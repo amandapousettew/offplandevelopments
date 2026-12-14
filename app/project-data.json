@@ -10,7 +10,7 @@
     "price": 212850,
     "bedrooms": "Layouts on request",
     "area": "38.7–112.9 m²",
-    "image": "triumph",
+    "image": "triumph-selected",
     "category": "Residential development",
     "description": "New-build apartments in Benidorm, with a developer price schedule covering compact apartments and larger upper-floor homes.",
     "completion": "End 2030 – mid 2031, per navigation sheet",
@@ -31,7 +31,10 @@
     "sourceTax": "Prices exclude VAT. Request a full purchase-cost breakdown.",
     "vatBasis": "net",
     "vatRate": 0.1,
-    "vatRateSource": "AEAT standard rate for new residential homes"
+    "vatRateSource": "AEAT standard rate for new residential homes",
+    "gallery": [
+      "triumph"
+    ]
   },
   {
     "id": 101,
@@ -68,7 +71,8 @@
     "sourceTax": "Commercial property. The source note specifies 21% VAT, with the final tax-inclusive quote to be confirmed.",
     "vatBasis": "unconfirmed",
     "vatRate": null,
-    "vatRateSource": "Unit-specific quote required"
+    "vatRateSource": "Unit-specific quote required",
+    "gallery": []
   },
   {
     "id": 102,
@@ -105,7 +109,8 @@
     "sourceTax": "€166,400 + 21% VAT = €201,344 in the source calculation, rounded to €201,300 in its quoted total. Request an exact quote.",
     "vatBasis": "unconfirmed",
     "vatRate": null,
-    "vatRateSource": "Unit-specific quote required"
+    "vatRateSource": "Unit-specific quote required",
+    "gallery": []
   },
   {
     "id": 103,
@@ -118,7 +123,7 @@
     "price": 178247.52,
     "bedrooms": "1–2 bedrooms",
     "area": "37.4–53.2 m² built, listed units",
-    "image": "riviera",
+    "image": "riviera-selected",
     "category": "Tourist apartments",
     "description": "Tourist apartments in Finestrat with one- and two-bedroom layouts. The supplied price sheet distinguishes mountain views from sea views, with balconies and terraces on selected units.",
     "completion": "End 2028",
@@ -142,7 +147,10 @@
     "sourceTax": "Navigation labels tourist-apartment prices as VAT-inclusive. Confirm the tax treatment and exact amount for the selected unit.",
     "vatBasis": "gross",
     "vatRate": null,
-    "vatRateSource": "Developer navigation: VAT-inclusive"
+    "vatRateSource": "Developer navigation: VAT-inclusive",
+    "gallery": [
+      "riviera"
+    ]
   },
   {
     "id": 104,
@@ -155,7 +163,7 @@
     "price": 304500,
     "bedrooms": "Layout varies by unit",
     "area": "72.99–75.24 m² built",
-    "image": "noa",
+    "image": "noa-selected",
     "category": "Residential development",
     "description": "A new-build apartment building at Calle Colón 111 in Villajoyosa. The developer’s price list shows two apartment types across four floors.",
     "completion": "Late 2027 – early 2028 in project folder; navigation says early 2028",
@@ -176,7 +184,10 @@
     "sourceTax": "Prices exclude 10% VAT, as stated in the developer price list.",
     "vatBasis": "net",
     "vatRate": 0.1,
-    "vatRateSource": "Developer price list"
+    "vatRateSource": "Developer price list",
+    "gallery": [
+      "noa"
+    ]
   },
   {
     "id": 105,
@@ -189,7 +200,7 @@
     "price": 175000,
     "bedrooms": "Studios & 1 bedroom",
     "area": "44.53–60.18 m² built",
-    "image": "xirivella",
+    "image": "xirivella-selected",
     "category": "Residential development",
     "description": "A new-build residential building with 20 studios and one-bedroom apartments at Calle Doctor Gómez Ferrer 6, beside Valencia. The plans include a lift, ten parking spaces, selected private terraces or balconies and a communal roof terrace.",
     "completion": "Late 2028 – early 2029 in folder; navigation says end 2028",
@@ -212,7 +223,10 @@
     "sourceTax": "Navigation lists prices excluding VAT. Request the applicable tax and all additional costs.",
     "vatBasis": "net",
     "vatRate": 0.1,
-    "vatRateSource": "AEAT standard rate for new residential homes"
+    "vatRateSource": "AEAT standard rate for new residential homes",
+    "gallery": [
+      "xirivella"
+    ]
   },
   {
     "id": 106,
@@ -250,7 +264,8 @@
     "sourceTax": "€300,000 is an investment-lot contract amount. Navigation lists it excluding VAT. Confirm the legal structure and total cost.",
     "vatBasis": "unconfirmed",
     "vatRate": null,
-    "vatRateSource": "Unit-specific quote required"
+    "vatRateSource": "Unit-specific quote required",
+    "gallery": []
   },
   {
     "id": 107,
@@ -263,7 +278,7 @@
     "price": 575000,
     "bedrooms": "3 bedrooms",
     "area": "127 m² interior; 155 m² incl. terraces",
-    "image": "polop",
+    "image": "polop-selected",
     "category": "Residential development",
     "description": "A community of 16 two-storey villas in Polop. The specification describes three en-suite bedrooms, a private pool, landscaped garden, rooftop solarium and parking for two vehicles.",
     "completion": "Late 2027 – early 2028",
@@ -289,7 +304,10 @@
     "sourceTax": "Prices exclude 10% VAT, as stated in the developer price list.",
     "vatBasis": "net",
     "vatRate": 0.1,
-    "vatRateSource": "Developer price list"
+    "vatRateSource": "Developer price list",
+    "gallery": [
+      "polop"
+    ]
   },
   {
     "id": 108,
@@ -302,7 +320,7 @@
     "price": null,
     "bedrooms": "3 bedrooms",
     "area": "143 m² built",
-    "image": "sierra",
+    "image": "sierra-selected",
     "category": "Residential development",
     "description": "A five-villa development in Sierra Cortina, Finestrat. The supplied specification describes three bedrooms, three bathrooms, private pools, terraces, gardens and parking for two cars.",
     "completion": "Q4 2026 in brochure; folder says late 2026 – early 2027",
@@ -328,7 +346,10 @@
     "sourceTax": "Navigation labels residential prices as excluding VAT. Request a unit-specific tax-inclusive quote.",
     "vatBasis": "net",
     "vatRate": 0.1,
-    "vatRateSource": "AEAT standard rate for new residential homes"
+    "vatRateSource": "AEAT standard rate for new residential homes",
+    "gallery": [
+      "sierra"
+    ]
   },
   {
     "id": 109,
@@ -364,7 +385,8 @@
     "sourceTax": "Advertised residential asking price. Contract-specific tax treatment is not confirmed.",
     "vatBasis": "advertised",
     "vatRate": null,
-    "vatRateSource": "Advertised Portuguese sale price; no VAT assumption"
+    "vatRateSource": "Advertised Portuguese sale price; no VAT assumption",
+    "gallery": []
   },
   {
     "id": 110,
@@ -374,7 +396,7 @@
     "price": 315000,
     "area": "66.93–104.01 m² usable",
     "bedrooms": "2–3 bedrooms",
-    "image": "peniche-26755795-clean",
+    "image": "peniche-26749995-clean",
     "description": "New-build apartments near Praia da Consolação in Peniche. Compare three featured two- and three-bedroom homes, with usable interiors from 66.93 to 104.01 m², balconies, parking and storage. Terrace measurements for the upper-floor homes require confirmation.",
     "town": "Consolação",
     "region": "Peniche · Silver Coast",
@@ -400,6 +422,9 @@
     "sourceTax": "Advertised residential asking price. Contract-specific tax treatment is not confirmed.",
     "vatBasis": "advertised",
     "vatRate": null,
-    "vatRateSource": "Advertised Portuguese sale price; no VAT assumption"
+    "vatRateSource": "Advertised Portuguese sale price; no VAT assumption",
+    "gallery": [
+      "peniche-26755795-clean"
+    ]
   }
 ]

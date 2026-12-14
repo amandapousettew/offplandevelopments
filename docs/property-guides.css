@@ -90,3 +90,4 @@ body:has(.enquiry-form :is(input, textarea, select):focus) .floating-whatsapp { 
 @media(max-width:520px){.unitCard>div{padding:16px}.unitCard>img{height:180px}.unitCard dl{gap:10px}.unitCard .pill{width:100%}}
 
 .form-fields .unit-choice{display:flex;align-items:flex-start;gap:10px;padding-block:10px}.unit-choice input[type=checkbox]{flex:0 0 20px;width:20px;min-height:20px;margin-top:3px}.unitCards{max-width:850px}.unitCard dl dd+dt{margin:0}
+.projectImages{margin:20px 0}.projectImages summary{cursor:pointer;font-weight:600;padding:12px 0}.projectGallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.projectGallery img{width:100%;max-height:420px;object-fit:contain;display:block}.projectGallery a:only-child{grid-column:1/-1}

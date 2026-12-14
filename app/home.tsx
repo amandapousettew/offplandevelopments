@@ -7,6 +7,7 @@ import {SearchHelp,pauseSearchHelp} from "./search-help";
 import {ProjectEnquiry,emptyPreferences,readPreferences,type ProjectPreferences} from "./project-enquiry";
 import {EnquiryForm,type EnquiryKind} from "./enquiry-form";
 import {SourceProjectContent} from "./source-project-content";
+import {Wishlist} from "./wishlist";
 import {BuyerFaq} from "./buyer-faq";
 import {BuyerGuidance} from "./buyer-guidance";
 import {BookingLink} from "./booking";
@@ -22,7 +23,7 @@ import {isLanguage,languageNames,type Language} from "./lang";
 import {recordEnquirySource} from "./enquiry-source.mjs";
 import {WhatsAppLink} from "./whatsapp";
 type Project=(typeof projects)[number];
-const heroIds=[7,8,4];
+const heroIds=[7,8,9];
 function projectPage(slug:string,lang:Language){
  return publicSite.projectPrefixes[lang]+slug+"/";
 }
@@ -39,6 +40,7 @@ export default function Home({stock,review=false}:{stock:Workspace["stock"];revi
  const menuButton=useRef<HTMLButtonElement>(null);
  const [amenities,setAmenities]=useState<string[]>([]);
  const [catalogue,setCatalogue]=useState<"homes"|"investments">("homes");
+ const [wishOpen,setWishOpen]=useState(false);
  const [enquirySent,setEnquirySent]=useState(false);
  const [initialMessage,setInitialMessage]=useState("");
  const [requestedIds,setRequestedIds]=useState<number[]>([]);
@@ -79,6 +81,7 @@ export default function Home({stock,review=false}:{stock:Workspace["stock"];revi
   }catch{}
   setPreferencesLoaded(true);
 
+  if(params.get("wishlist")==="1")setWishOpen(true);
   if(params.get("enquiry")==="developer")setKind("Developer");
   if(params.get("catalogue")==="investments"){
    setCatalogue("investments");
@@ -93,17 +96,19 @@ export default function Home({stock,review=false}:{stock:Workspace["stock"];revi
  },[preferencesLoaded,preferences]);
 
  const dialog=useRef<HTMLDialogElement>(null);
- const active=Boolean(detail||kind);
+ const active=Boolean(detail||kind||wishOpen);
  useEffect(()=>{if(active){dialog.current?.showModal();document.body.style.overflow="hidden"}else{dialog.current?.close();document.body.style.overflow=""}return()=>{document.body.style.overflow=""}},[active]);
- const close=()=>{setDetail(null);setKind("")};
+ const close=()=>{setDetail(null);setKind("");setWishOpen(false)};
+ const startWishlist=()=>{setDetail(null);setKind("");setMenu(false);setWishOpen(true)};
  const openForm=(kind:EnquiryKind,ids:number[]=[],message="")=>{
+  setWishOpen(false);
   setInitialMessage(message);
   setMenu(false);
   setRequestedIds(ids);
   setDetail(null);
   setKind(kind);
  };
- const show=(p:Project)=>{setKind("");setDetail(p);setTab("Overview")};const hero=projects[heroIds[slide]];
+ const show=(p:Project)=>{setWishOpen(false);setKind("");setDetail(p);setTab("Overview")};const hero=projects[heroIds[slide]];
  const fromPrice=(p:Project)=>{const a=stock.filter(u=>u.project===projectCode(p.name)&&u.status==="Available");return listingPrice(p,a.length?Math.min(...a.map(u=>u.price)):p.price)};
 
  const collection=projects.filter(p=>isResidential(p)===(catalogue==="homes"));
@@ -160,6 +165,7 @@ export default function Home({stock,review=false}:{stock:Workspace["stock"];revi
  <div className="collectionHead"><h2>{tr("Off-plan developments")}.</h2><label className="locationSearch compactSearch"><Search size={18}/><input aria-label={tr("Search locations")} type="search" placeholder={tr("Search a town, region or country")} value={query} onChange={e=>{setQuery(e.target.value);setLimit(6)}}/></label></div>
  <div className="catalogueViews collectionSwitch" role="group" aria-label={tr("Catalogue view")}>{([['homes','New homes'],['investments','Investments']] as const).map(([v,label])=><button type="button" key={v} aria-pressed={catalogue===v} onClick={()=>showCatalogue(v)}>{tr(label)}</button>)}</div>
  <p className="catalogueNote">{catalogue==="homes"?tr("Homes to buy for your own use."):tr("Hotel investments, pre-launch investments and tourist apartments. Check the terms for personal use for each project.")} {catalogue==="investments"&&review&&<a className="textlink" href={basePath+publicSite.investments[lang]}>{tr("Read the guide")}</a>}</p>
+ <div className="wishlistEntry"><div><h3>{tr("Find a home that fits your plans.")}</h3><p>{tr("Tell us what matters to you. Explore suitable projects and let our team help you narrow down the options.")}</p></div><button type="button" className="pill dark" onClick={startWishlist}>{tr("Find my home")}</button></div>
  <div className="collectionTools"><label>{tr("Country")}<select value={country} onChange={e=>{setCountry(e.target.value);setLimit(6)}}>{["All",...new Set(["Spain","Portugal",...projects.map(p=>p.country)])].map(c=><option key={c} value={c}>{tr(c==="All"?"All developments":c)}</option>)}</select></label><label>{tr("Price")}<select value={budget} onChange={e=>{setBudget(e.target.value);setLimit(6)}}><option value="All">{tr("Any price")}</option>{budgetOptions.map(v=><option key={v} value={v}>{v==="over1500000"?tr("Over ")+price(1500000):tr("Up to ")+price(Number(v))}</option>)}</select></label><button className="filter" aria-expanded={filters} onClick={()=>setFilters(!filters)}><SlidersHorizontal size={16}/> {tr("Filter")}{type!=="All"||amenities.length?" •":""}</button><span className="resultCount" aria-live="polite">{matches.length} {tr("developments")}</span></div>
  {filters&&<div className="filterPanel"><label>{tr("Property type")}<select value={type} onChange={e=>setType(e.target.value)}>{["All",...new Set(collection.map(p=>p.type))].map(v=><option value={v} key={v}>{tr(v)}</option>)}</select></label><fieldset className="amenityFilters"><legend>{tr("Home features")}</legend>{amenityOptions.map(option=><label key={option.id}><input type="checkbox" checked={amenities.includes(option.id)} onChange={e=>{setAmenities(current=>e.target.checked?[...current,option.id]:current.filter(id=>id!==option.id));setLimit(6)}}/>{tr(option.en)}</label>)}</fieldset><p className="fine filterNote">{tr("Features vary by unit. Check the specification for the home you choose.")}</p></div>}
  {(amenities.length>0||bounds||country!=="All"||type!=="All"||budget!=="All"||query)&&<div className="searchReset">{bounds&&<button className="chip" onClick={()=>setBounds(null)}>{tr("Clear selected area")} ×</button>}<button className="textlink" onClick={resetSearch}>{tr("Reset search")}</button></div>}
@@ -178,27 +184,11 @@ export default function Home({stock,review=false}:{stock:Workspace["stock"];revi
  <BuyerFaq/>
  <section className="about updates"><div><small>{tr("PROJECT UPDATES")}</small><h2>{tr("The next release.")}</h2><p>{tr("Hear from us when a new development opens for sale.")}</p><button className="textlink" onClick={()=>openForm("Project updates")}>{tr("Sign up for updates")}</button></div></section></main>
  <footer><Brand/><a href={basePath+publicSite.guides.sv} lang="sv">Köparguide på svenska</a><a href={basePath+publicSite.guides.nl} lang="nl">Koopgids in het Nederlands</a>{review&&<a href={agencyPage}>{tr("For estate agents")}</a>}<a href="#faq">{tr("FAQ")}</a><button className="textlink" onClick={()=>openForm("Developer")}>{tr("For developers")}</button><span>© OffplanDevelopments</span></footer>
- <dialog className={detail?"caseDialog":undefined} ref={dialog} onCancel={close} onClick={e=>{if(e.target===dialog.current)close()}} aria-label={detail?.name} aria-labelledby={kind?"enquiry-title":undefined}><div className="modal"><button onClick={close} className="dismiss" aria-label={tr("Close")}><X/></button>{detail?<div className="caseScroll" key={detail.id} role="region" aria-label={detail.name} tabIndex={0}><img className="detailPhoto" src={basePath+"project-images/"+detail.image+".webp"} alt={tr("Developer supplied image")}/><div className="inside"><small>{tr("DEVELOPMENT ·")} {tr(detail.country).toUpperCase()}</small><h2>{detail.name}</h2><a className="textlink projectPageLink" href={basePath+projectPage(detail.slug,lang)}>{tr("Shareable project details")}</a><p><MapPin size={15}/> {tr(detail.town)} · {tr(detail.region)}</p><div className="facts"><span><Building2/>{tr(detail.type)}</span><span><BedDouble/>{tr(detail.bedrooms)}</span><span><Ruler/>{tr(detail.area)}</span></div><div className="tabs">{["Overview","Price list","Floor plan","Area guide"].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{tr(t)}</button>)}</div><SourceProjectContent project={detail} tab={tab} openAreaGuide={()=>setTab("Area guide")} onUnitInterest={unitId=>{setPreferences(current=>{const previous=current[detail.id]||emptyPreferences;return {...current,[detail.id]:{...previous,units:[...new Set([...(previous.units||[]),unitId])]}}});openForm("Buyer",[detail.id])}}/><ProjectEnquiry
+ <dialog className={detail?"caseDialog":wishOpen?"wishlistDialog":undefined} ref={dialog} onCancel={close} onClick={e=>{if(e.target===dialog.current)close()}} aria-label={detail?.name} aria-labelledby={wishOpen?"wishlist-heading":kind?"enquiry-title":undefined}><div className="modal"><button onClick={close} className="dismiss" aria-label={tr("Close")}><X/></button>{wishOpen?<Wishlist review={review} projectChoices={requestedProjects} onSuccess={()=>{setEnquirySent(true);pauseSearchHelp(90)}}/>:detail?<div className="caseScroll" key={detail.id} role="region" aria-label={detail.name} tabIndex={0}><img className="detailPhoto" src={basePath+"project-images/"+detail.image+".webp"} alt={tr("Developer supplied image")}/><div className="inside"><small>{tr("DEVELOPMENT ·")} {tr(detail.country).toUpperCase()}</small><h2>{detail.name}</h2><a className="textlink projectPageLink" href={basePath+projectPage(detail.slug,lang)}>{tr("Shareable project details")}</a><p><MapPin size={15}/> {tr(detail.town)} · {tr(detail.region)}</p><div className="facts"><span><Building2/>{tr(detail.type)}</span><span><BedDouble/>{tr(detail.bedrooms)}</span><span><Ruler/>{tr(detail.area)}</span></div><div className="tabs">{["Overview","Price list","Floor plan","Area guide"].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{tr(t)}</button>)}</div><SourceProjectContent project={detail} tab={tab} openAreaGuide={()=>setTab("Area guide")} onUnitInterest={unitId=>{setPreferences(current=>{const previous=current[detail.id]||emptyPreferences;return {...current,[detail.id]:{...previous,units:[...new Set([...(previous.units||[]),unitId])]}}});openForm("Buyer",[detail.id])}}/><ProjectEnquiry
     projectName={detail.name}
     projectCode={detail.code}
     preferences={preferences[detail.id]||emptyPreferences}
     onChange={value=>setPreferences(current=>({...current,[detail.id]:value}))}
     onContinue={()=>openForm("Buyer",[detail.id])}
-   /></div></div>:kind&&<div className="inside formInside"><EnquiryForm review={review} key={kind+requestedIds.join(",")} kind={kind} projects={kind==="Buyer"?requestedProjects:[]} initialIds={requestedIds} initialMessage={initialMessage} onSuccess={()=>{setEnquirySent(true);pauseSearchHelp(90)}}/></div>}</div></dialog><WhatsAppLink/><SearchHelp projectOpen={Boolean(detail)} formOpen={Boolean(kind||menu)} completed={enquirySent||catalogue==="investments"} onRequest={choices=>{
-   const area=query.trim();
-   const budgetText=budget==="All"?"":budget==="over1500000"?tr("Over ")+price(1500000):tr("Up to ")+price(Number(budget));
-   const chosenFeatures=amenityOptions.filter(option=>amenities.includes(option.id)).map(option=>tr(option.en));
-   const lines=[
-    tr("My home search"),
-    tr("Country")+": "+tr(choices.country),
-    tr("How will you use it?")+": "+tr(choices.use),
-    area&&tr("Area")+": "+area,
-    budgetText&&tr("Price")+": "+budgetText,
-    choices.features.length&&tr("Preferred layout and features")+": "+choices.features.map(tr).join(", "),
-    chosenFeatures.length&&tr("Home features")+": "+chosenFeatures.join(", "),
-    tr("Property type")+": "+tr(type),
-    tr("Map area")+": "+(bounds?.join(", ")||tr("Any")),
-   ];
-   openForm("Buyer",detail?[detail.id]:[],lines.filter(Boolean).join("\n"));
- }}/></>
+   /></div></div>:kind&&<div className="inside formInside"><EnquiryForm review={review} key={kind+requestedIds.join(",")} kind={kind} projects={kind==="Buyer"?requestedProjects:[]} initialIds={requestedIds} initialMessage={initialMessage} onSuccess={()=>{setEnquirySent(true);pauseSearchHelp(90)}}/></div>}</div></dialog><WhatsAppLink/><SearchHelp projectOpen={Boolean(detail)} formOpen={Boolean(kind||menu||wishOpen)} completed={enquirySent||catalogue==="investments"} onStart={startWishlist}/></>
 }

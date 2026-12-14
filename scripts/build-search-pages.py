@@ -132,6 +132,7 @@ def page(path, lang, title, description, body, alternates, project=None):
   <div class="shell">
    <h2>{escape(labels["contact"])}</h2>
    {contacts(lang)}
+   <p>{link(catalogue_url(lang, wishlist="1"), tr(lang,"Find my home"), "button")}</p>
    <p>{link(catalogue_url(lang), "OffplanDevelopments")}</p>
   </div>
  </footer>
@@ -402,6 +403,9 @@ def build_project(project, lang):
               (labels["tax"], text["tax"]), (labels["completion"], text["completion"]), (labels["status"], labels["status_value"])]
     if not residential:
         values.append((tr(lang,"Ownership"), text["tenure"]))
+    if project.get("gallery"):
+        gallery = ''.join(f'<a href="{path_to("project-images/"+image+".webp")}"><img loading="lazy" src="{path_to("project-images/"+image+".webp")}" alt="{escape(project["name"])}"></a>' for image in project["gallery"])
+        body += f'<details class="projectImages"><summary>{escape(tr(lang,"More project images"))}</summary><div class="projectGallery">{gallery}</div></details>'
     body += section(labels["facts"], facts(values))
     body += unit_cards(project,lang)
     source = paragraph(labels["source"] + " · " + text["source"], "meta")

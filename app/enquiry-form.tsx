@@ -16,7 +16,7 @@ const titles={
 
 export type EnquiryKind=keyof typeof titles;
 
-type ListedProject={id:number;code:string;name:string;preferences:ProjectPreferences};
+export type ListedProject={id:number;code:string;name:string;preferences:ProjectPreferences};
 type Props={
  kind:EnquiryKind;
  projects:ListedProject[];
@@ -24,9 +24,10 @@ type Props={
  initialMessage:string;
  onSuccess:()=>void;
  review:boolean;
+ searchBrief?:{text:string;role:"buyer"|"agent"};
 };
 
-export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSuccess,review}:Props){
+export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSuccess,review,searchBrief}:Props){
  const {lang,tr}=useLanguage();
  const [state,setState]=useState<"idle"|"sending"|"ok"|"error">("idle");
  const [selected,setSelected]=useState(initialIds);
@@ -45,7 +46,7 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
   const values=new FormData(event.currentTarget);
   const project=chosen.map(item=>item.name).join(", ");
   const unitReferences=chosen.flatMap(item=>publishedUnits.filter(unit=>unit.project===item.code&&item.preferences.units?.includes(unit.id)).map(unit=>item.name+" / "+unit.reference+" / "+unit.id)).join("\n");
-  const projectDetails=[chosen.map(item=>[item.name,...preferenceLines(item.preferences,lang)].join("\n")).join("\n\n"),unitReferences].filter(Boolean).join("\n\n");
+  const projectDetails=[searchBrief?.text,chosen.map(item=>[item.name,...preferenceLines(item.preferences,lang)].join("\n")).join("\n\n"),unitReferences].filter(Boolean).join("\n\n");
   const payload={
    name:values.get("name"),
    email:values.get("email"),
@@ -56,6 +57,8 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
    project,
    project_details:projectDetails,
    unit_references:unitReferences,
+   search_brief:searchBrief?.text||"",
+   buyer_type:searchBrief?.role||"",
    kind,
    updates:values.has("updates"),
   };
@@ -65,7 +68,7 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify(review?{
-     ...payload,_subject:"OffplanDevelopments — "+(project?"Project enquiry":initialMessage?"Wish list / project enquiry":kind),
+     ...payload,_subject:"OffplanDevelopments — "+(searchBrief?"Wish list / project enquiry":project?"Project enquiry":initialMessage?"Wish list / project enquiry":kind),
      _template:"table",source:recordEnquirySource(),source_page:location.pathname,
     }:payload),
    });
@@ -80,8 +83,9 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
 
  return <>
   <small>{tr("GET IN TOUCH")}</small>
-  <h2 id="enquiry-title">{title}</h2>
-  {!hasProject&&<p>{description}</p>}
+  <h2 id="enquiry-title">{searchBrief?tr("Your contact details"):title}</h2>
+  {!hasProject&&!searchBrief&&<p>{description}</p>}
+  {searchBrief&&<details className="wishSummary"><summary>{tr("Your search brief")}</summary><p>{searchBrief.text}</p></details>}
   {state==="ok"
    ?<p role="status" className="notice">{tr(kind==="Project updates"?"Thank you. Your subscription has been received.":initialMessage?"Thank you. We’ll use your wish list to suggest suitable properties.":"Thank you. Your enquiry has been received.")}</p>
    :<form onSubmit={submit}>
@@ -93,7 +97,7 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
     <label>{tr("Name")}<input name="name" autoComplete="name" required maxLength={150}/></label>
     <label>{tr("Email")}<input name="email" type="email" autoComplete="email" required maxLength={254}/></label>
     <label>{tr("Phone (optional)")}<input name="phone" type="tel" autoComplete="tel" maxLength={40}/></label>
-    {["Agency partner","Developer"].includes(kind)&&<label>{tr("Company")}<input required name="company" maxLength={200}/></label>}
+    {(["Agency partner","Developer"].includes(kind)||searchBrief?.role==="agent")&&<label>{tr("Company")}<input required={!searchBrief} name="company" maxLength={200}/></label>}
     <label>{tr("Preferred contact language")}
      <select name="language" defaultValue={languages.includes(languageNames[lang])?languageNames[lang]:"English"}>{languages.map(language=><option key={language}>{language}</option>)}</select>
     </label>

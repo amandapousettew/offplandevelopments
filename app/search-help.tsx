@@ -1,7 +1,7 @@
 "use client";
 import {useEffect, useRef, useState} from "react";
 import {createPortal} from "react-dom";
-import {Check,Plus,X} from "lucide-react";
+import {X} from "lucide-react";
 import {useLanguage} from "./language";
 
 const quietUntilKey = "offplan-search-help-quiet-until";
@@ -13,30 +13,20 @@ export function pauseSearchHelp(days:number) {
   } catch { /* The component also suppresses the prompt for this visit. */ }
 }
 
-const wishes=[
-  {en:"Sea view",image:"wishes/sea.jpg"},
-  {en:"Balcony",image:"images/4.jpg"},
-  {en:"Garden",image:"images/2.jpg"},
-  {en:"Near the beach",image:"wishes/beach.jpg"},
-  {en:"Swimming pool",image:"images/1.jpg"},
-  {en:"Open-plan living",image:"images/9.jpg"}
-];
 type Props = {
   projectOpen:boolean;
   formOpen:boolean;
   completed:boolean;
-  onRequest:(choices:{country:string;use:string;features:string[]})=>void;
+  onStart:()=>void;
 };
 
-export function SearchHelp({projectOpen,formOpen,completed,onRequest}:Props) {
-  const {tr,basePath}=useLanguage();
+export function SearchHelp({projectOpen,formOpen,completed,onStart}:Props) {
+  const {tr}=useLanguage();
   const [catalogueVisible,setCatalogueVisible]=useState(false);
   const [visibleTab,setVisibleTab]=useState(false);
   const [ready,setReady]=useState(false);
   const [dismissed,setDismissed]=useState(false);
   const [editing,setEditing]=useState(false);
-  const [picked,setPicked]=useState<string[]>([]);
-  const [country,setCountry]=useState("Not sure yet"),[use,setUse]=useState("Not sure yet");
   const timeLeft=useRef(interestDelay);
 
   useEffect(()=>{
@@ -82,16 +72,7 @@ export function SearchHelp({projectOpen,formOpen,completed,onRequest}:Props) {
   return createPortal(<aside className="searchHelp" aria-label={tr("Home search help")}>
     <button className="helpClose" onClick={dismiss} aria-label={tr("Dismiss")}><X size={17}/></button>
     <h3>{tr("Haven’t found the right home?")}</h3>
-    <p>{tr("Pick what you’d love in your new home.")}</p>
-    <div className="wishQuestions"><label className="wishQuestion">{tr("Which country?")}<select value={country} onChange={e=>setCountry(e.target.value)}>{["Not sure yet","Spain","Portugal"].map(v=><option key={v} value={v}>{tr(v)}</option>)}</select></label><label className="wishQuestion">{tr("How will you use it?")}<select value={use} onChange={e=>setUse(e.target.value)}>{["Not sure yet","Personal use only","Personal use and rental","Full-time rental","Resale"].map(v=><option key={v} value={v}>{tr(v)}</option>)}</select></label></div>
-    <div className="wishTiles">{wishes.map(w=>{
-      const selected=picked.includes(w.en);
-      return <button type="button" className="wishTile" key={w.en} aria-pressed={selected}
-        onClick={()=>setPicked(previous=>previous.includes(w.en)?previous.filter(id=>id!==w.en):[...previous,w.en])}>
-        <img src={basePath+w.image} alt=""/><span>{tr(w.en)}</span><i aria-hidden="true">{selected?<Check size={14}/>:<Plus size={14}/>}</i>
-      </button>
-    })}</div>
-    <div className="wishExtras">{["Near a golf course","Gym"].map(v=><label key={v}><input type="checkbox" checked={picked.includes(v)} onChange={e=>setPicked(e.target.checked?[...picked,v]:picked.filter(x=>x!==v))}/>{tr(v)}</label>)}</div>
-    <button className="pill dark" onClick={()=>{dismiss();onRequest({country,use,features:picked})}}>{tr("Share my wish list")}{picked.length>0&&" ("+picked.length+")"}</button>
+    <p>{tr("Find a home that fits your plans.")}</p>
+    <button className="pill dark" type="button" onClick={()=>{dismiss();onStart()}}>{tr("Build my wish list")}</button>
   </aside>,host);
 }

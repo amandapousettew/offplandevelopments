@@ -14,6 +14,7 @@ BASE = "https://amandapousettew.github.io/offplandevelopments/"
 PREFIX = urlsplit(BASE).path
 CONFIG = json.loads((ROOT / "app/public-site.json").read_text())
 PROJECTS = json.loads((ROOT / "app/project-data.json").read_text())
+UNITS = json.loads((ROOT / "app/project-units.json").read_text())
 SWEDISH = json.loads((ROOT / "app/sv.json").read_text())
 BY_SLUG = {project["slug"]: project for project in PROJECTS}
 LANGUAGES = {"en": "English", "sv": "Svenska", "nl": "Nederlands", "es":"Español", "fr":"Français", "pt":"Português"}
@@ -22,7 +23,7 @@ def tr(l, text):
     return MESSAGES[l].get(text,text)
 PROJECT_PREFIXES = CONFIG["projectPrefixes"]
 MONTHS_NOVEMBER = {"en": "November", "sv": "november", "nl": "november", "es":"noviembre", "fr":"novembre", "pt":"novembro"}
-AGENT_PROJECTS = ["noa-villajoyosa", "polop-villas", "sierra-verde-finestrat"]
+AGENT_PROJECTS = ["noa-villajoyosa", "polop-villas", "sierra-verde-finestrat", "nascente-living-consolacao-peniche", "poente-living-consolacao-peniche"]
 URLS = [BASE] + [BASE + l + "/" for l in LANGUAGES if l != "en"]
 
 
@@ -89,7 +90,7 @@ def page(path, lang, title, description, body, alternates, project=None):
     }
     if project:
         schema["about"] = {"@type": "Place", "name": project["name"],
-                           "address": {"@type": "PostalAddress", "addressLocality": project["town"], "addressCountry": "ES"}}
+                           "address": {"@type": "PostalAddress", "addressLocality": project["town"], "addressCountry": "PT" if project["country"] == "Portugal" else "ES"}}
     schema_text = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
     nav = "".join(link(path_to(CONFIG[group][lang]), labels[label])
                   for group, label in (("guides", "guide"), ("agents", "agents"), ("investments", "investments")))
@@ -165,14 +166,14 @@ def shown_price(project, lang):
     labels = COPY[lang]["labels"]
     if project["price"] is None:
         return labels["on_request"]
-    if project["vatBasis"] == "gross":
+    if project["vatBasis"] in ("gross", "advertised"):
         amount = project["price"]
     elif project["vatBasis"] == "net" and project["vatRate"] is not None:
         from decimal import Decimal, ROUND_HALF_UP
         amount = float((Decimal(str(project["price"])) * (1 + Decimal(str(project["vatRate"])))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
     else:
         return labels["on_request"]
-    return labels["from"] + " " + money(amount, lang) + " · " + tr(lang, "Incl. VAT")
+    return labels["from"] + " " + money(amount, lang) + " · " + tr(lang, "Advertised price" if project["vatBasis"] == "advertised" else "Incl. VAT")
 
 
 def date_label(value, lang):
@@ -247,6 +248,12 @@ def enquiry_form(lang, *, agent=False, project=None):
         relationship = (f'<label class="wide-field">{escape(words["agent"])}<select name="agent_status">'
                         f'<option value="">{escape(words["choose"])}</option>{choices}</select></label>')
     context = (f'<input type="hidden" name="project" value="{escape(project["name"], quote=True)}">' if project else "")
+    unit_options = ""
+    if project:
+        homes = [unit for unit in UNITS if unit["project"] == project["code"]]
+        if homes:
+            choices = ''.join(f'<label class="unit-choice"><input type="checkbox" name="homes" value="{unit["id"]}" data-reference="{unit["reference"]}">{escape(tr(lang, unit["name"]))} · {money(unit["price"],lang)}</label>' for unit in homes)
+            unit_options = f'<fieldset class="wide-field"><legend>{escape(tr(lang,"Which home interests you?"))}</legend>{choices}</fieldset>'
     return f"""<form class="enquiry-form" method="post" action="https://formsubmit.co/{recipient}" data-enquiry-form>
  <input type="hidden" name="_subject" value="{escape(subject, quote=True)}">
  <input type="hidden" name="_template" value="table">
@@ -260,6 +267,7 @@ def enquiry_form(lang, *, agent=False, project=None):
   {field(words["phone"], "phone", "tel", autocomplete="tel", max_length=40)}
   {intake}
   {relationship}
+  {unit_options}
   <label class="wide-field">{escape(words["message"])}<textarea name="message" rows="4" maxlength="2000"></textarea></label>
   <div class="wide-field">
    {paragraph(words["privacy"], "meta")}
@@ -283,7 +291,7 @@ def travel_section(project, lang):
             "api": 1, "origin": origin, "destination": destination, "travelmode": mode,
         })
 
-    airport = "Alicante–Elche Miguel Hernández Airport"
+    airport = info.get("airport", "Alicante–Elche Miguel Hernández Airport")
     routes = [
         (project["locationUrl"], labels["location"]),
         (route(info["site"], info["beach"], info["beach_mode"]), labels["directions_beach"]),
@@ -293,6 +301,18 @@ def travel_section(project, lang):
     sources = [(info["beach_source"], labels["source_beach"]),
                (info["operator"], labels[info["operator_label"]]),
                (info["airport_info"], labels["source_airport"])]
+    if project["country"] == "Portugal":
+        airport_labels = {
+            "en": ("From Lisbon Airport", "To Lisbon Airport", "Lisbon Airport transport"),
+            "sv": ("Från Lissabons flygplats", "Till Lissabons flygplats", "Transport vid Lissabons flygplats"),
+            "nl": ("Vanaf luchthaven Lissabon", "Naar luchthaven Lissabon", "Vervoer luchthaven Lissabon"),
+            "es": ("Desde el aeropuerto de Lisboa", "Al aeropuerto de Lisboa", "Transporte del aeropuerto de Lisboa"),
+            "fr": ("Depuis l’aéroport de Lisbonne", "Vers l’aéroport de Lisbonne", "Transports de l’aéroport de Lisbonne"),
+            "pt": ("Do aeroporto de Lisboa", "Para o aeroporto de Lisboa", "Transportes do aeroporto de Lisboa"),
+        }[lang]
+        routes[-2] = (routes[-2][0],airport_labels[0])
+        routes[-1] = (routes[-1][0],airport_labels[1])
+        sources[-1] = (sources[-1][0],airport_labels[2])
     anchors = "".join(link(url, name) for url, name in routes)
     references = " · ".join(link(url, name) for url, name in sources)
     body = paragraph(info["text"][lang]) + f'<div class="section-links">{anchors}</div><p class="meta">{labels["source"]} · {references}</p>'
@@ -347,6 +367,25 @@ def build_investments(lang):
     page(CONFIG["investments"][lang], lang, title, description, body, CONFIG["investments"])
 
 
+def unit_cards(project, lang):
+    homes = [unit for unit in UNITS if unit["project"] == project["code"]]
+    if not homes:
+        return ""
+    cards = []
+    def area(value):
+        return str(value).replace(".", "," if lang != "en" else ".") + " m²"
+    for unit in homes:
+        values = [(tr(lang,"Bedrooms"),str(unit["bedrooms"])),(tr(lang,"Bathrooms"),str(unit["bathrooms"])),
+                  (tr(lang,"Usable area"),area(unit["usableArea"])),(tr(lang,"Balcony"),area(unit["balconyArea"])),
+                  (tr(lang,"Level as listed"),tr(lang,unit["level"])),(tr(lang,"Parking"),tr(lang,"Included"))]
+        if unit["storageArea"] is not None:
+            values.append((tr(lang,"Storage"),area(unit["storageArea"])))
+        note = paragraph(tr(lang,"Ask us for the confirmed terrace and storage specification."),"meta") if unit["terrace"] else ""
+        details = ''.join(f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>' for label,value in values)
+        cards.append(f'<article class="unitCard"><img loading="lazy" src="{path_to("project-images/"+unit["image"]+".webp")}" alt="{escape(tr(lang,"Illustrative project render"))}"><div><h3>{escape(tr(lang,unit["name"]))}</h3><strong>{money(unit["price"],lang)}</strong><dl>{details}</dl>{note}<a class="button" href="#enquiry" data-unit="{unit["id"]}">{escape(tr(lang,"Ask about this home"))}</a></div></article>')
+    return section(tr(lang,"Featured homes in this development"),paragraph(tr(lang,"Advertised prices; current availability and the final unit specification must be confirmed."))+ '<div class="unitCards">'+''.join(cards)+'</div>')
+
+
 def build_project(project, lang):
     text = project_text(project, lang)
     labels = COPY[lang]["labels"]
@@ -355,7 +394,7 @@ def build_project(project, lang):
     title = text.get("title", f'{project["name"]} | New development in {project["town"]}')
     path = project_path(project, lang)
     actions = link("#enquiry", request, "button")
-    body = intro(project["name"], text["description"], project["town"] + " · " + project["region"], f'<div class="section-links">{actions}</div>')
+    body = intro(project["name"], text["description"], project["town"] + " · " + tr(lang,project["region"]), f'<div class="section-links">{actions}</div>')
     body += (f'<img class="project-photo" src="{path_to("project-images/" + project["image"] + ".webp")}" '
              f'alt="{escape(project["name"])}" fetchpriority="high">')
     values = [(labels["type"], COPY[lang]["types"].get(project["type"], project["type"])),
@@ -364,12 +403,15 @@ def build_project(project, lang):
     if not residential:
         values.append((tr(lang,"Ownership"), text["tenure"]))
     body += section(labels["facts"], facts(values))
+    body += unit_cards(project,lang)
     source = paragraph(labels["source"] + " · " + text["source"], "meta")
     source += paragraph(labels["reviewed"] + " " + date_label(project["reviewed"], lang), "meta")
     body += section(labels["before"], paragraph(text["note"]) + paragraph(text["payment"]) + source)
     if project["plan"]:
         plan = path_to("project-plans/" + project["plan"] + ".png")
         body += section(labels["plan"], f'<a href="{plan}"><img class="floor-plan" loading="lazy" src="{plan}" alt="{escape(labels["plan"] + ": " + project["name"])}"></a>')
+    if project["country"] == "Portugal":
+        body += paragraph(tr(lang,"Shared level 2 and 3 architectural overviews by Alex Bernardo, arq. Request the exact unit plan and confirmed terrace/storage specification."),"meta")
     body += travel_section(project, lang)
     enquiry_intro = ""
     if residential:

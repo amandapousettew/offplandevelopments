@@ -15,5 +15,5 @@ export const priceMatches=(amount:number|null,tier:string)=>tier==="All"||(amoun
 export const cardArea=(label:string)=>/\d+[.,]\d+/.test(label)?"≈ "+label.replace(/\d+[.,]\d+/g,n=>String(Math.round(Number(n.replace(",","."))))):label;
 // Keep source amounts untouched. Public prices are gross; unconfirmed investment totals stay on request.
 type PriceBasis={vatBasis:string;vatRate:number|null};
-export const listingPrice=(p:PriceBasis,amount:number|null)=>amount===null?null:p.vatBasis==="gross"?amount:p.vatBasis==="net"&&p.vatRate!==null?Math.round(amount*(1+p.vatRate)*100)/100:null;
-export const listingPriceNote=(_p:PriceBasis)=>"Incl. VAT";
+export const listingPrice=(p:PriceBasis,amount:number|null)=>amount===null?null:["gross","advertised"].includes(p.vatBasis)?amount:p.vatBasis==="net"&&p.vatRate!==null?Math.round(amount*(1+p.vatRate)*100)/100:null;
+export const listingPriceNote=(p:PriceBasis)=>p.vatBasis==="advertised"?"Advertised price":"Incl. VAT";

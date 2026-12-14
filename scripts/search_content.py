@@ -236,3 +236,39 @@ for language, heading, summary, city in [
     COPY[language]['guide']=(COPY[language]['guide'][0],heading,summary)
     if not any(row[0]=='xirivella-20-valencia' for row in COPY[language]['areas']):
         COPY[language]['areas'].append(('xirivella-20-valencia','Xirivella · Valencia',city))
+
+# Verified town-level travel context for the two Consolação developments.
+_CONSOLACAO = {
+    'site': 'Rua Dr. António Coelho e Silva, Lote 23, Consolação, Peniche, Portugal',
+    'beach': '39.324337,-9.358564', 'beach_mode': 'walking',
+    'beach_source': 'https://bandeiraazul.abaae.pt/local-galardoado/consolacao/',
+    'operator': 'https://rodoviariadooeste.pt/', 'operator_label': 'source_bus',
+    'airport': 'Humberto Delgado Airport Lisbon Portugal',
+    'airport_info': 'https://www.lisbonairport.pt/en/lis/access-parking/getting-to-and-from-the-airport/public-transportation',
+    'text': {
+        'en': 'Consolação is a coastal village in Peniche on Portugal’s Silver Coast. Open the walking route to Praia da Consolação from the project address. Lisbon is the airport to compare for this location: check airport connections, Rodoviária do Oeste coaches to Peniche and the local connection to Consolação. Stops, transfers and return timetables depend on your travel date.',
+        'sv': 'Consolação är en kustort i Peniche på Portugals Silverkust. Öppna promenadvägen till Praia da Consolação från projektets adress. Jämför resor via Lissabons flygplats, anslutning till Rodoviária do Oestes bussar mot Peniche och lokaltrafik till Consolação. Kontrollera hållplatser, byten och returtider för ditt resdatum.',
+        'nl': 'Consolação is een kustplaats in Peniche aan de Portugese Zilverkust. Open de wandelroute naar Praia da Consolação vanaf het projectadres. Vergelijk vluchten via luchthaven Lissabon, verbindingen met Rodoviária do Oeste naar Peniche en lokaal vervoer naar Consolação. Controleer haltes, overstappen en retourtijden voor je reisdatum.',
+        'es': 'Consolação es una localidad costera de Peniche, en la Costa de Plata portuguesa. Abre la ruta a pie a Praia da Consolação desde el proyecto. Compara conexiones desde el aeropuerto de Lisboa, autocares de Rodoviária do Oeste a Peniche y transporte local a Consolação. Confirma paradas, transbordos y horarios de vuelta para tu fecha.',
+        'fr': 'Consolação est une localité côtière de Peniche, sur la Côte d’Argent portugaise. Ouvrez l’itinéraire à pied vers Praia da Consolação depuis le programme. Comparez les liaisons de l’aéroport de Lisbonne, les cars Rodoviária do Oeste vers Peniche et les services locaux vers Consolação. Vérifiez arrêts, correspondances et retour pour vos dates.',
+        'pt': 'A Consolação é uma localidade costeira de Peniche, na Costa de Prata. Abra o percurso a pé até à Praia da Consolação a partir do empreendimento. Compare ligações do aeroporto de Lisboa, autocarros da Rodoviária do Oeste para Peniche e transporte local para a Consolação. Confirme paragens, transbordos e horários de regresso para a data da viagem.',
+    },
+}
+for _slug in ('nascente-living-consolacao-peniche', 'poente-living-consolacao-peniche'):
+    TRAVEL[_slug] = _CONSOLACAO
+
+# Portugal now has documented homes in the public catalogue.
+for _lang, _answer in {
+    'en': 'Compare Nascente Living and Poente Living in Consolação, Peniche, on Portugal’s Silver Coast. The featured homes have two or three bedrooms. Request the current price, unit plan and availability.',
+    'sv': 'Jämför Nascente Living och Poente Living i Consolação, Peniche, på Portugals Silverkust. De presenterade bostäderna har två eller tre sovrum. Be om aktuellt pris, planritning och tillgänglighet.',
+    'nl': 'Vergelijk Nascente Living en Poente Living in Consolação, Peniche, aan de Portugese Zilverkust. De getoonde woningen hebben twee of drie slaapkamers. Vraag de actuele prijs, plattegrond en beschikbaarheid.',
+}.items():
+    COPY[_lang]['questions'][-1] = (COPY[_lang]['questions'][-1][0], _answer)
+for _lang, _values in {
+    'en': ('For estate agents in Spain and Portugal', 'New developments in Spain and Portugal for your clients.', 'OffplanDevelopments connects estate agents with selected new developments in Spain and Portugal. Tell us your client’s brief. We share relevant project information and coordinate the next steps with you.', 'Compare selected projects', 'Residential projects in Spain and Portugal'),
+    'sv': ('För mäklare i Spanien och Portugal', 'Nyproduktion i Spanien och Portugal för dina kunder.', 'OffplanDevelopments hjälper mäklare att hitta utvalda nyproduktionsprojekt i Spanien och Portugal. Berätta vad din kund söker. Vi delar relevant projektinformation och samordnar nästa steg med dig.', 'Jämför utvalda projekt', 'Bostadsprojekt i Spanien och Portugal'),
+    'nl': ('Voor makelaars in Spanje en Portugal', 'Nieuwbouw in Spanje en Portugal voor jouw klanten.', 'OffplanDevelopments verbindt makelaars met geselecteerde nieuwbouwprojecten in Spanje en Portugal. Vertel ons wat je klant zoekt. Wij delen relevante projectinformatie en coördineren de volgende stappen met je.', 'Vergelijk geselecteerde projecten', 'Woonprojecten in Spanje en Portugal'),
+}.items():
+    COPY[_lang]['agents'] = _values[:3]
+    COPY[_lang]['labels']['compare'] = _values[3]
+    COPY[_lang]['labels']['homes'] = _values[4]

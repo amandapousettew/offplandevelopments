@@ -84,3 +84,9 @@ body:has(.enquiry-form :is(input, textarea, select):focus) .floating-whatsapp { 
   dd + dt { margin-top: 8px; }
   .floating-whatsapp { padding-inline: 12px; font-size: .82rem; }
 }
+
+/* Individually advertised homes within a development. */
+.publishedUnits{margin-block:24px}.unitCards{display:grid;gap:18px}.unitCard{border:1px solid #d5d5d5;border-radius:12px;overflow:hidden;background:#fff}.unitCard>img{display:block;width:100%;height:220px;object-fit:cover}.unitCard>div{padding:20px}.unitCard h4{font-family:inherit;font-size:1.15rem;margin:0 0 8px}.unitCard dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.unitCard dl>div{display:block;min-width:0}.unitCard dt{font-size:.85rem;color:#666}.unitCard dd{margin:3px 0 0}.unitCard .pill{white-space:normal;text-align:center}.publishedUnits .fine{line-height:1.6}.projectEnquiry fieldset label{overflow-wrap:anywhere}
+@media(max-width:520px){.unitCard>div{padding:16px}.unitCard>img{height:180px}.unitCard dl{gap:10px}.unitCard .pill{width:100%}}
+
+.form-fields .unit-choice{display:flex;align-items:flex-start;gap:10px;padding-block:10px}.unit-choice input[type=checkbox]{flex:0 0 20px;width:20px;min-height:20px;margin-top:3px}.unitCards{max-width:850px}.unitCard dl dd+dt{margin:0}

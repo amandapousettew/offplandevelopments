@@ -17,6 +17,12 @@ for (const form of document.querySelectorAll('[data-enquiry-form]')) {
     const endpoint = new URL(form.action);
     endpoint.pathname = '/ajax' + endpoint.pathname;
     const details = Object.fromEntries(new FormData(form));
+    const homes = [...form.querySelectorAll('input[name=homes]:checked')];
+    delete details.homes;
+    if (homes.length) {
+      details.selected_homes = homes.map(input => input.parentElement.textContent.trim()).join(' / ');
+      details.unit_references = homes.map(input => input.dataset.reference + ' / ' + input.value).join(' / ');
+    }
     details.source = recordEnquirySource();
     details.source_page = location.pathname;
 
@@ -38,5 +44,12 @@ for (const form of document.querySelectorAll('[data-enquiry-form]')) {
       submit.disabled = false;
       form.removeAttribute('aria-busy');
     }
+  });
+}
+
+for (const link of document.querySelectorAll('[data-unit]')) {
+  link.addEventListener('click', () => {
+    const input = [...document.querySelectorAll('input[name=homes]')].find(input => input.value === link.dataset.unit);
+    if (input) input.checked = true;
   });
 }

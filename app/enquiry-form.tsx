@@ -2,6 +2,7 @@ import {useState,type FormEvent} from "react";
 import {languageNames} from "./lang";
 import {useLanguage} from "./language";
 import {preferenceLines,type ProjectPreferences} from "./project-enquiry";
+import {publishedUnits} from "./project-unit-data";
 import {recordEnquirySource} from "./enquiry-source.mjs";
 import publicSite from "./public-site.json";
 
@@ -15,7 +16,7 @@ const titles={
 
 export type EnquiryKind=keyof typeof titles;
 
-type ListedProject={id:number;name:string;preferences:ProjectPreferences};
+type ListedProject={id:number;code:string;name:string;preferences:ProjectPreferences};
 type Props={
  kind:EnquiryKind;
  projects:ListedProject[];
@@ -43,7 +44,8 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
   if(state==="sending"||(hasProject&&!chosen.length))return;
   const values=new FormData(event.currentTarget);
   const project=chosen.map(item=>item.name).join(", ");
-  const projectDetails=chosen.map(item=>[item.name,...preferenceLines(item.preferences,lang)].join("\n")).join("\n\n");
+  const unitReferences=chosen.flatMap(item=>publishedUnits.filter(unit=>unit.project===item.code&&item.preferences.units?.includes(unit.id)).map(unit=>item.name+" / "+unit.reference+" / "+unit.id)).join("\n");
+  const projectDetails=[chosen.map(item=>[item.name,...preferenceLines(item.preferences,lang)].join("\n")).join("\n\n"),unitReferences].filter(Boolean).join("\n\n");
   const payload={
    name:values.get("name"),
    email:values.get("email"),
@@ -53,6 +55,7 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
    message:values.get("message")||"",
    project,
    project_details:projectDetails,
+   unit_references:unitReferences,
    kind,
    updates:values.has("updates"),
   };

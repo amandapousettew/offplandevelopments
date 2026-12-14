@@ -10,6 +10,7 @@ const airports: Record<string,Airport> = {
 };
 type Area={centre:Point;airport:string;beach:string;shore:Point;transit:string;operator:string;beachAccess?:string;aliases?:string};
 export const areas: Record<string,Area> = {
+ "Consolação":{centre:[39.325,-9.355],airport:"LIS",beach:"Praia da Consolação",shore:[39.324337,-9.358564],aliases:"Consolacao Peniche Atouguia da Baleia Silver Coast Costa de Prata Silverkusten Zilverkust",transit:"Compare Lisbon airport connections with Rodoviária do Oeste coaches to Peniche and local services to Consolação. Check transfers, the nearest stop and the return timetable for your exact address.",operator:"https://rodoviariadooeste.pt/"},
  Benidorm:{centre:[38.541,-0.122],airport:"ALC",beach:"Playa de Poniente",shore:[38.534,-0.142],transit:"Check airport coach services to Benidorm and the local bus or taxi connection to the development.",operator:"https://www.alsa.com/en/web/bus/home"},
  Finestrat:{centre:[38.566,-0.212],airport:"ALC",beach:"Cala de Finestrat",shore:[38.525,-0.166],transit:"Inland Finestrat, Sierra Cortina and Cala de Finestrat are different locations. Check local bus stops and road connections for the specific project.",operator:"https://www.finestrat.org/"},
  Polop:{centre:[38.621,-0.13],airport:"ALC",beach:"Playa de l’Albir",shore:[38.571,-0.067],transit:"Polop is inland. Check onward local transport from Benidorm and the route to the selected villa.",operator:"https://www.polop.org/"},

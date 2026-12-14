@@ -491,5 +491,17 @@
   "Your search brief": "Je zoekopdracht",
   "Build my wish list": "Maak mijn wensenlijst",
   "Continue": "Verder",
-  "More project images": "Meer projectbeelden"
+  "More project images": "Meer projectbeelden",
+  "Reserve this home": "Deze woning reserveren",
+  "Request a reservation": "Reservering aanvragen",
+  "Send a reservation request for your selected home.": "Stuur een reserveringsaanvraag voor de gekozen woning.",
+  "No payment is taken. Your reservation is subject to developer confirmation.": "Er wordt geen betaling gedaan. De reservering geldt pas na bevestiging door de ontwikkelaar.",
+  "Reservation request received. We’ll confirm availability and the reservation terms with you.": "Je reserveringsaanvraag is ontvangen. We nemen contact op over beschikbaarheid en reserveringsvoorwaarden.",
+  "Send reservation request": "Reserveringsaanvraag versturen",
+  "Project gallery": "Projectgalerij",
+  "project images": "projectbeelden",
+  "Close gallery": "Galerij sluiten",
+  "Images from the project material. Layouts and finishes may vary by home.": "Beelden uit de projectdocumentatie. Indeling en afwerking kunnen per woning verschillen.",
+  "View image": "Afbeelding bekijken",
+  "Project image": "Projectbeeld"
 }

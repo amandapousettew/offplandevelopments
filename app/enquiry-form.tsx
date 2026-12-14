@@ -9,6 +9,7 @@ import publicSite from "./public-site.json";
 const languages=["English","Svenska","Nederlands"];
 const titles={
  Buyer:"Talk to our team",
+ Reservation:"Request a reservation",
  "Agency partner":"Work with our partner team",
  Developer:"Introduce a development",
  "Project updates":"Receive project updates",
@@ -24,16 +25,20 @@ type Props={
  initialMessage:string;
  onSuccess:()=>void;
  review:boolean;
+ reservationUnitId?:string;
  searchBrief?:{text:string;role:"buyer"|"agent"};
 };
 
-export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSuccess,review,searchBrief}:Props){
- const {lang,tr}=useLanguage();
+export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSuccess,review,searchBrief,reservationUnitId}:Props){
+ const {lang,tr,price,basePath}=useLanguage();
  const [state,setState]=useState<"idle"|"sending"|"ok"|"error">("idle");
  const [selected,setSelected]=useState(initialIds);
  const chosen=projects.filter(project=>selected.includes(project.id));
+ const reservation=kind==="Reservation";
+ const home=reservation?publishedUnits.find(unit=>unit.id===reservationUnitId&&chosen.some(p=>p.code===unit.project)):undefined;
  const hasProject=initialIds.length>0;
  const description={
+  Reservation:tr("Send a reservation request for your selected home."),
   Buyer:tr("Tell us what you’re looking for and how we can help."),
   "Agency partner":tr("Tell us about your agency and your buyer. We will check the brief with the developer and coordinate the next steps with you."),
   Developer:tr("Tell us about your development, its location and your sales timeline."),
@@ -42,11 +47,11 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
 
  async function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault();
-  if(state==="sending"||(hasProject&&!chosen.length))return;
+  if(state==="sending"||(hasProject&&!chosen.length)||(reservation&&!home))return;
   const values=new FormData(event.currentTarget);
   const project=chosen.map(item=>item.name).join(", ");
-  const unitReferences=chosen.flatMap(item=>publishedUnits.filter(unit=>unit.project===item.code&&item.preferences.units?.includes(unit.id)).map(unit=>item.name+" / "+unit.reference+" / "+unit.id)).join("\n");
-  const projectDetails=[searchBrief?.text,chosen.map(item=>[item.name,...preferenceLines(item.preferences,lang)].join("\n")).join("\n\n"),unitReferences].filter(Boolean).join("\n\n");
+  const unitReferences=home?chosen[0].name+" / "+home.reference+" / "+home.id:chosen.flatMap(item=>publishedUnits.filter(unit=>unit.project===item.code&&item.preferences.units?.includes(unit.id)).map(unit=>item.name+" / "+unit.reference+" / "+unit.id)).join("\n");
+  const projectDetails=[home&&"Reservation request: "+tr(home.name)+" / EUR "+home.price,searchBrief?.text,chosen.map(item=>[item.name,...preferenceLines(reservation?{units:[],documents:[],rooms:[],features:[],note:""}:item.preferences,lang)].join("\n")).join("\n\n"),unitReferences].filter(Boolean).join("\n\n");
   const payload={
    name:values.get("name"),
    email:values.get("email"),
@@ -59,6 +64,7 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
    unit_references:unitReferences,
    search_brief:searchBrief?.text||"",
    buyer_type:searchBrief?.role||"",
+   reservation_request:reservation,
    kind,
    updates:values.has("updates"),
   };
@@ -68,7 +74,7 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify(review?{
-     ...payload,_subject:"OffplanDevelopments — "+(searchBrief?"Wish list / project enquiry":project?"Project enquiry":initialMessage?"Wish list / project enquiry":kind),
+     ...payload,_subject:"OffplanDevelopments — "+(reservation?"Reservation request — "+project:searchBrief?"Wish list / project enquiry":project?"Project enquiry":initialMessage?"Wish list / project enquiry":kind),
      _template:"table",source:recordEnquirySource(),source_page:location.pathname,
     }:payload),
    });
@@ -79,17 +85,19 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
   }catch{setState("error")}
  }
 
- const title=hasProject&&chosen.length===1?tr("Information about ")+chosen[0].name:hasProject?tr("Request project information"):tr(titles[kind]);
+ const title=reservation?tr("Request a reservation"):hasProject&&chosen.length===1?tr("Information about ")+chosen[0].name:hasProject?tr("Request project information"):tr(titles[kind]);
 
  return <>
   <small>{tr("GET IN TOUCH")}</small>
   <h2 id="enquiry-title">{searchBrief?tr("Your contact details"):title}</h2>
   {!hasProject&&!searchBrief&&<p>{description}</p>}
   {searchBrief&&<details className="wishSummary"><summary>{tr("Your search brief")}</summary><p>{searchBrief.text}</p></details>}
+  {home&&<div className="reservationHome"><img src={basePath+"project-images/"+home.image+".webp"} alt={tr(home.name)}/><div><strong>{chosen[0].name}</strong><p>{tr(home.name)}</p><strong>{price(home.price)}</strong><p className="fine">{home.bedrooms} {tr("Bedrooms")} · {home.usableArea.toLocaleString(lang)} m²</p></div></div>}
+  {reservation&&<p className="reservationNote">{tr("No payment is taken. Your reservation is subject to developer confirmation.")}</p>}
   {state==="ok"
-   ?<p role="status" className="notice">{tr(kind==="Project updates"?"Thank you. Your subscription has been received.":initialMessage?"Thank you. We’ll use your wish list to suggest suitable properties.":"Thank you. Your enquiry has been received.")}</p>
+   ?<p role="status" className="notice">{tr(reservation?"Reservation request received. We’ll confirm availability and the reservation terms with you.":kind==="Project updates"?"Thank you. Your subscription has been received.":initialMessage?"Thank you. We’ll use your wish list to suggest suitable properties.":"Thank you. Your enquiry has been received.")}</p>
    :<form onSubmit={submit}>
-    {projects.length>0&&<fieldset className="enquirySelection">
+    {!reservation&&projects.length>0&&<fieldset className="enquirySelection">
      <legend>{tr("Projects in your enquiry")}</legend>
      {chosen.map(item=><div key={item.id} className="enquirySelectionItem"><strong>{item.name}</strong>{preferenceLines(item.preferences,lang).map((line,i)=><div className="fine" key={i}>{line}</div>)}</div>)}
      <details><summary>{tr("Choose projects for this enquiry")}</summary>{projects.map(item=><label className="check" key={item.id}><input type="checkbox" checked={selected.includes(item.id)} disabled={state==="sending"} onChange={e=>setSelected(e.target.checked?[...selected,item.id]:selected.filter(id=>id!==item.id))}/>{item.name}</label>)}</details>
@@ -107,8 +115,8 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
     </>}
     <p className="fine">{tr(kind==="Project updates"?"OffplanDevelopments will use these details to handle your subscription.":"OffplanDevelopments will use these details to handle your enquiry.")}</p>
     {state==="error"&&<p role="alert">{tr("We couldn’t save your enquiry. Please try again.")}</p>}
-    <button disabled={state==="sending"||(hasProject&&!chosen.length)} className="pill dark">
-     {tr(state==="sending"?"Sending…":kind==="Project updates"?"Subscribe":"Send enquiry")}
+    <button disabled={state==="sending"||(hasProject&&!chosen.length)||(reservation&&!home)} className="pill dark">
+     {tr(state==="sending"?"Sending…":reservation?"Send reservation request":kind==="Project updates"?"Subscribe":"Send enquiry")}
     </button>
    </form>}
  </>;

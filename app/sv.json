@@ -428,5 +428,17 @@
   "Your search brief": "Dina sökönskemål",
   "Build my wish list": "Skapa min önskelista",
   "Continue": "Fortsätt",
-  "More project images": "Fler projektbilder"
+  "More project images": "Fler projektbilder",
+  "Reserve this home": "Reservera bostaden",
+  "Request a reservation": "Begär reservation",
+  "Send a reservation request for your selected home.": "Skicka en reservationsförfrågan för din valda bostad.",
+  "No payment is taken. Your reservation is subject to developer confirmation.": "Ingen betalning görs. Reservationen gäller först efter utvecklarens bekräftelse.",
+  "Reservation request received. We’ll confirm availability and the reservation terms with you.": "Vi har tagit emot din reservationsförfrågan. Vi återkommer med tillgänglighet och reservationsvillkor.",
+  "Send reservation request": "Skicka reservationsförfrågan",
+  "Project gallery": "Projektets bildgalleri",
+  "project images": "projektbilder",
+  "Close gallery": "Stäng bildgalleriet",
+  "Images from the project material. Layouts and finishes may vary by home.": "Bilder ur projektmaterialet. Planlösning och utförande kan variera mellan bostäder.",
+  "View image": "Visa bild",
+  "Project image": "Projektbild"
 }

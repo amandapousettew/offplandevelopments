@@ -7,6 +7,7 @@ import {SearchHelp,pauseSearchHelp} from "./search-help";
 import {ProjectEnquiry,emptyPreferences,readPreferences,type ProjectPreferences} from "./project-enquiry";
 import {EnquiryForm,type EnquiryKind} from "./enquiry-form";
 import {SourceProjectContent} from "./source-project-content";
+import {publishedUnits} from "./project-unit-data";
 import {Wishlist} from "./wishlist";
 import {BuyerFaq} from "./buyer-faq";
 import {BuyerGuidance} from "./buyer-guidance";
@@ -40,6 +41,7 @@ export default function Home({stock,review=false}:{stock:Workspace["stock"];revi
  const menuButton=useRef<HTMLButtonElement>(null);
  const [amenities,setAmenities]=useState<string[]>([]);
  const [catalogue,setCatalogue]=useState<"homes"|"investments">("homes");
+ const [reservationUnitId,setReservationUnitId]=useState("");
  const [wishOpen,setWishOpen]=useState(false);
  const [enquirySent,setEnquirySent]=useState(false);
  const [initialMessage,setInitialMessage]=useState("");
@@ -81,6 +83,9 @@ export default function Home({stock,review=false}:{stock:Workspace["stock"];revi
   }catch{}
   setPreferencesLoaded(true);
 
+  const reservationUnit=publishedUnits.find(unit=>unit.id===params.get("reserve"));
+  const reservationProject=reservationUnit&&projects.find(project=>project.code===reservationUnit.project);
+  if(reservationUnit&&reservationProject){setReservationUnitId(reservationUnit.id);setRequestedIds([reservationProject.id]);setKind("Reservation")}
   if(params.get("wishlist")==="1")setWishOpen(true);
   if(params.get("enquiry")==="developer")setKind("Developer");
   if(params.get("catalogue")==="investments"){
@@ -184,11 +189,11 @@ export default function Home({stock,review=false}:{stock:Workspace["stock"];revi
  <BuyerFaq/>
  <section className="about updates"><div><small>{tr("PROJECT UPDATES")}</small><h2>{tr("The next release.")}</h2><p>{tr("Hear from us when a new development opens for sale.")}</p><button className="textlink" onClick={()=>openForm("Project updates")}>{tr("Sign up for updates")}</button></div></section></main>
  <footer><Brand/><a href={basePath+publicSite.guides.sv} lang="sv">Köparguide på svenska</a><a href={basePath+publicSite.guides.nl} lang="nl">Koopgids in het Nederlands</a>{review&&<a href={agencyPage}>{tr("For estate agents")}</a>}<a href="#faq">{tr("FAQ")}</a><button className="textlink" onClick={()=>openForm("Developer")}>{tr("For developers")}</button><span>© OffplanDevelopments</span></footer>
- <dialog className={detail?"caseDialog":wishOpen?"wishlistDialog":undefined} ref={dialog} onCancel={close} onClick={e=>{if(e.target===dialog.current)close()}} aria-label={detail?.name} aria-labelledby={wishOpen?"wishlist-heading":kind?"enquiry-title":undefined}><div className="modal"><button onClick={close} className="dismiss" aria-label={tr("Close")}><X/></button>{wishOpen?<Wishlist review={review} projectChoices={requestedProjects} onSuccess={()=>{setEnquirySent(true);pauseSearchHelp(90)}}/>:detail?<div className="caseScroll" key={detail.id} role="region" aria-label={detail.name} tabIndex={0}><img className="detailPhoto" src={basePath+"project-images/"+detail.image+".webp"} alt={tr("Developer supplied image")}/><div className="inside"><small>{tr("DEVELOPMENT ·")} {tr(detail.country).toUpperCase()}</small><h2>{detail.name}</h2><a className="textlink projectPageLink" href={basePath+projectPage(detail.slug,lang)}>{tr("Shareable project details")}</a><p><MapPin size={15}/> {tr(detail.town)} · {tr(detail.region)}</p><div className="facts"><span><Building2/>{tr(detail.type)}</span><span><BedDouble/>{tr(detail.bedrooms)}</span><span><Ruler/>{tr(detail.area)}</span></div><div className="tabs">{["Overview","Price list","Floor plan","Area guide"].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{tr(t)}</button>)}</div><SourceProjectContent project={detail} tab={tab} openAreaGuide={()=>setTab("Area guide")} onUnitInterest={unitId=>{setPreferences(current=>{const previous=current[detail.id]||emptyPreferences;return {...current,[detail.id]:{...previous,units:[...new Set([...(previous.units||[]),unitId])]}}});openForm("Buyer",[detail.id])}}/><ProjectEnquiry
+ <dialog className={detail?"caseDialog":wishOpen?"wishlistDialog":undefined} ref={dialog} onCancel={close} onClick={e=>{if(e.target===dialog.current)close()}} aria-label={detail?.name} aria-labelledby={wishOpen?"wishlist-heading":kind?"enquiry-title":undefined}><div className="modal"><button onClick={close} className="dismiss" aria-label={tr("Close")}><X/></button>{wishOpen?<Wishlist review={review} projectChoices={requestedProjects} onSuccess={()=>{setEnquirySent(true);pauseSearchHelp(90)}}/>:detail?<div className="caseScroll" key={detail.id} role="region" aria-label={detail.name} tabIndex={0}><img className="detailPhoto" src={basePath+"project-images/"+detail.image+".webp"} alt={tr("Developer supplied image")}/><div className="inside"><small>{tr("DEVELOPMENT ·")} {tr(detail.country).toUpperCase()}</small><h2>{detail.name}</h2><a className="textlink projectPageLink" href={basePath+projectPage(detail.slug,lang)}>{tr("Shareable project details")}</a><p><MapPin size={15}/> {tr(detail.town)} · {tr(detail.region)}</p><div className="facts"><span><Building2/>{tr(detail.type)}</span><span><BedDouble/>{tr(detail.bedrooms)}</span><span><Ruler/>{tr(detail.area)}</span></div><div className="tabs">{["Overview","Price list","Floor plan","Area guide"].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{tr(t)}</button>)}</div><SourceProjectContent project={detail} tab={tab} openAreaGuide={()=>setTab("Area guide")} onUnitReserve={unitId=>{setReservationUnitId(unitId);openForm("Reservation",[detail.id])}} onUnitInterest={unitId=>{setPreferences(current=>{const previous=current[detail.id]||emptyPreferences;return {...current,[detail.id]:{...previous,units:[...new Set([...(previous.units||[]),unitId])]}}});openForm("Buyer",[detail.id])}}/><ProjectEnquiry
     projectName={detail.name}
     projectCode={detail.code}
     preferences={preferences[detail.id]||emptyPreferences}
     onChange={value=>setPreferences(current=>({...current,[detail.id]:value}))}
     onContinue={()=>openForm("Buyer",[detail.id])}
-   /></div></div>:kind&&<div className="inside formInside"><EnquiryForm review={review} key={kind+requestedIds.join(",")} kind={kind} projects={kind==="Buyer"?requestedProjects:[]} initialIds={requestedIds} initialMessage={initialMessage} onSuccess={()=>{setEnquirySent(true);pauseSearchHelp(90)}}/></div>}</div></dialog><WhatsAppLink/><SearchHelp projectOpen={Boolean(detail)} formOpen={Boolean(kind||menu||wishOpen)} completed={enquirySent||catalogue==="investments"} onStart={startWishlist}/></>
+   /></div></div>:kind&&<div className="inside formInside"><EnquiryForm review={review} key={kind+requestedIds.join(",")+(kind==="Reservation"?reservationUnitId:"")} kind={kind} projects={kind==="Buyer"||kind==="Reservation"?requestedProjects:[]} reservationUnitId={kind==="Reservation"?reservationUnitId:undefined} initialIds={requestedIds} initialMessage={initialMessage} onSuccess={()=>{setEnquirySent(true);pauseSearchHelp(90)}}/></div>}</div></dialog><WhatsAppLink/><SearchHelp projectOpen={Boolean(detail)} formOpen={Boolean(kind||menu||wishOpen)} completed={enquirySent||catalogue==="investments"} onStart={startWishlist}/></>
 }

@@ -116,6 +116,7 @@ def page(path, lang, title, description, body, alternates, project=None):
  <link rel="stylesheet" href="{path_to("property-guides.css")}">
  <script type="application/ld+json">{schema_text}</script>
  <script type="module" src="{path_to("enquiry-form.mjs")}"></script>
+ <script type="module" src="{path_to("project-gallery.mjs")}"></script>
 </head>
 <body>
  <header class="site-header">
@@ -383,7 +384,7 @@ def unit_cards(project, lang):
             values.append((tr(lang,"Storage"),area(unit["storageArea"])))
         note = paragraph(tr(lang,"Ask us for the confirmed terrace and storage specification."),"meta") if unit["terrace"] else ""
         details = ''.join(f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>' for label,value in values)
-        cards.append(f'<article class="unitCard"><img loading="lazy" src="{path_to("project-images/"+unit["image"]+".webp")}" alt="{escape(tr(lang,"Illustrative project render"))}"><div><h3>{escape(tr(lang,unit["name"]))}</h3><strong>{money(unit["price"],lang)}</strong><dl>{details}</dl>{note}<a class="button" href="#enquiry" data-unit="{unit["id"]}">{escape(tr(lang,"Ask about this home"))}</a></div></article>')
+        cards.append(f'<article class="unitCard"><img loading="lazy" src="{path_to("project-images/"+unit["image"]+".webp")}" alt="{escape(tr(lang,"Illustrative project render"))}"><div><h3>{escape(tr(lang,unit["name"]))}</h3><strong>{money(unit["price"],lang)}</strong><dl>{details}</dl>{note}<div class="unitActions"><a class="button" href="{catalogue_url(lang, reserve=unit["id"])}">{escape(tr(lang,"Reserve this home"))}</a><a href="#enquiry" data-unit="{unit["id"]}">{escape(tr(lang,"Ask about this home"))}</a></div></div></article>')
     return section(tr(lang,"Featured homes in this development"),paragraph(tr(lang,"Advertised prices; current availability and the final unit specification must be confirmed."))+ '<div class="unitCards">'+''.join(cards)+'</div>')
 
 
@@ -403,9 +404,11 @@ def build_project(project, lang):
               (labels["tax"], text["tax"]), (labels["completion"], text["completion"]), (labels["status"], labels["status_value"])]
     if not residential:
         values.append((tr(lang,"Ownership"), text["tenure"]))
-    if project.get("gallery"):
-        gallery = ''.join(f'<a href="{path_to("project-images/"+image+".webp")}"><img loading="lazy" src="{path_to("project-images/"+image+".webp")}" alt="{escape(project["name"])}"></a>' for image in project["gallery"])
-        body += f'<details class="projectImages"><summary>{escape(tr(lang,"More project images"))}</summary><div class="projectGallery">{gallery}</div></details>'
+    images = list(dict.fromkeys([project["image"],*project.get("gallery",[])]))
+    if images:
+        thumbnails = ''.join(f'<button type="button" data-gallery-index="{i}" aria-label="{escape(tr(lang,"View image"))} {i+1}"><img loading="lazy" src="{path_to("project-images/"+image+".webp")}" alt=""></button>' for i,image in enumerate(images))
+        figures = ''.join(f'<figure><img loading="lazy" src="{path_to("project-images/"+image+".webp")}" alt="{escape(project["name"])} · {escape(tr(lang,"Project image"))} {i+1}"><figcaption>{escape(tr(lang,"Project image"))} {i+1} / {len(images)}</figcaption></figure>' for i,image in enumerate(images))
+        body += f'<button type="button" class="galleryTrigger" data-gallery-open="project-gallery">{escape(tr(lang,"More project images"))} ({len(images)})</button><dialog id="project-gallery" class="imageGalleryDialog" aria-label="{escape(project["name"])} · {escape(tr(lang,"Project gallery"))}"><div class="imageGalleryHeader"><div><strong>{escape(project["name"])}</strong><span>{len(images)} {escape(tr(lang,"project images"))}</span></div><button type="button" data-gallery-close aria-label="{escape(tr(lang,"Close gallery"))}">×</button></div><div class="imageGalleryScroll" role="region" tabindex="0" aria-label="{escape(tr(lang,"Project gallery"))}"><p class="meta">{escape(tr(lang,"Images from the project material. Layouts and finishes may vary by home."))}</p><div class="galleryThumbnails">{thumbnails}</div>{figures}</div></dialog>'
     body += section(labels["facts"], facts(values))
     body += unit_cards(project,lang)
     source = paragraph(labels["source"] + " · " + text["source"], "meta")

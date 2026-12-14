@@ -392,5 +392,17 @@
   "Your search brief": "Votre recherche",
   "Build my wish list": "Créer ma liste de souhaits",
   "Continue": "Continuer",
-  "More project images": "Plus d’images du programme"
+  "More project images": "Plus d’images du programme",
+  "Reserve this home": "Réserver ce logement",
+  "Request a reservation": "Demander une réservation",
+  "Send a reservation request for your selected home.": "Envoyez une demande de réservation pour le logement choisi.",
+  "No payment is taken. Your reservation is subject to developer confirmation.": "Aucun paiement n’est prélevé. La réservation est soumise à la confirmation du promoteur.",
+  "Reservation request received. We’ll confirm availability and the reservation terms with you.": "Votre demande de réservation a été reçue. Nous vous confirmerons la disponibilité et les conditions.",
+  "Send reservation request": "Envoyer la demande de réservation",
+  "Project gallery": "Galerie du programme",
+  "project images": "images du programme",
+  "Close gallery": "Fermer la galerie",
+  "Images from the project material. Layouts and finishes may vary by home.": "Images du dossier du programme. Agencement et finitions peuvent varier selon le logement.",
+  "View image": "Voir l’image",
+  "Project image": "Image du programme"
 }

@@ -33,7 +33,8 @@
     "vatRate": 0.1,
     "vatRateSource": "AEAT standard rate for new residential homes",
     "gallery": [
-      "triumph"
+      "triumph-lounge",
+      "triumph-area"
     ]
   },
   {
@@ -72,7 +73,11 @@
     "vatBasis": "unconfirmed",
     "vatRate": null,
     "vatRateSource": "Unit-specific quote required",
-    "gallery": []
+    "gallery": [
+      "hilford-interior-1",
+      "hilford-interior-0",
+      "hilford-interior-2"
+    ]
   },
   {
     "id": 102,
@@ -110,7 +115,11 @@
     "vatBasis": "unconfirmed",
     "vatRate": null,
     "vatRateSource": "Unit-specific quote required",
-    "gallery": []
+    "gallery": [
+      "torre-interior-2",
+      "torre-interior-1",
+      "torre-interior-0"
+    ]
   },
   {
     "id": 103,
@@ -149,7 +158,9 @@
     "vatRate": null,
     "vatRateSource": "Developer navigation: VAT-inclusive",
     "gallery": [
-      "riviera"
+      "riviera-pool",
+      "riviera-corner",
+      "riviera-terrace"
     ]
   },
   {
@@ -186,6 +197,8 @@
     "vatRate": 0.1,
     "vatRateSource": "Developer price list",
     "gallery": [
+      "noa-bedroom",
+      "noa-bathroom",
       "noa"
     ]
   },
@@ -225,7 +238,8 @@
     "vatRate": 0.1,
     "vatRateSource": "AEAT standard rate for new residential homes",
     "gallery": [
-      "xirivella"
+      "xirivella",
+      "xirivella-layout"
     ]
   },
   {
@@ -265,7 +279,10 @@
     "vatBasis": "unconfirmed",
     "vatRate": null,
     "vatRateSource": "Unit-specific quote required",
-    "gallery": []
+    "gallery": [
+      "amarea-site-plan",
+      "amarea-floor-plan"
+    ]
   },
   {
     "id": 107,
@@ -306,6 +323,8 @@
     "vatRate": 0.1,
     "vatRateSource": "Developer price list",
     "gallery": [
+      "polop-evening",
+      "polop-roof-terrace",
       "polop"
     ]
   },
@@ -348,6 +367,8 @@
     "vatRate": 0.1,
     "vatRateSource": "AEAT standard rate for new residential homes",
     "gallery": [
+      "sierra-front",
+      "sierra-gardens",
       "sierra"
     ]
   },
@@ -387,7 +408,10 @@
     "vatRate": null,
     "vatRateSource": "Advertised Portuguese sale price; no VAT assumption",
     "gallery": [
-      "peniche-26749991-clean"
+      "peniche-26749991-clean",
+      "consolacao-bedroom",
+      "consolacao-bathroom",
+      "consolacao-angle"
     ]
   },
   {
@@ -426,7 +450,10 @@
     "vatRate": null,
     "vatRateSource": "Advertised Portuguese sale price; no VAT assumption",
     "gallery": [
-      "peniche-26755795-clean"
+      "peniche-26755795-clean",
+      "consolacao-bedroom",
+      "consolacao-bathroom",
+      "consolacao-angle"
     ]
   }
 ]

@@ -3,7 +3,7 @@ import { getDb } from "../../../db";
 import { inquiries } from "../../../db/schema";
 
 const submission = z.object({
-  kind: z.enum(["Buyer", "Agency partner", "Developer", "Project updates"]),
+  kind: z.enum(["Buyer", "Reservation", "Agency partner", "Developer", "Project updates"]),
   name: z.string().trim().min(1).max(150),
   email: z.string().trim().email().max(254),
   language: z.enum(["English", "Svenska", "Nederlands", "Português", "Français"]),

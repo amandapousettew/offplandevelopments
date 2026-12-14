@@ -359,7 +359,7 @@
     "price": 480000,
     "area": "99.32 m² usable",
     "bedrooms": "3 bedrooms",
-    "image": "peniche-26749991-clean",
+    "image": "nascente-living-exterior",
     "description": "New-build apartments in Consolação, Peniche, on Portugal’s Silver Coast. The featured three-bedroom home has a 99.32 m² usable interior, a 32.97 m² balcony, parking and storage. Ask for the confirmed terrace specification and unit plan.",
     "town": "Consolação",
     "region": "Peniche · Silver Coast",
@@ -386,7 +386,9 @@
     "vatBasis": "advertised",
     "vatRate": null,
     "vatRateSource": "Advertised Portuguese sale price; no VAT assumption",
-    "gallery": []
+    "gallery": [
+      "peniche-26749991-clean"
+    ]
   },
   {
     "id": 110,

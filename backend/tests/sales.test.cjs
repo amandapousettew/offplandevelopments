@@ -46,6 +46,6 @@ assert.equal((await call('/api/sales/cost',{source:'Referral',campaign:'Winter',
 assert.equal((await call('/api/sales/close',{lead:ownLead,unit:'A1',amount:315000,version:99,confirmedContract:true},admin)).status,409);
 assert.equal((await call('/api/sales/close',{lead:ownLead,unit:'A1',amount:315000,version:1,confirmedContract:true},ownCookie)).status,403);
 assert.equal((await call('/api/sales/close',{lead:ownLead,unit:'A1',amount:315000,version:1,confirmedContract:true},admin)).status,200);
-assert.equal(db.prepare("SELECT status FROM portal_units WHERE ref='A1'").get().status,'Sold');assert.equal(db.prepare('SELECT count(*) n FROM portal_closings').get().n,1);
+assert.equal(db.prepare("SELECT status FROM portal_units WHERE ref='A1'").get().status,'Sold');assert.equal(db.prepare('SELECT count(*) n FROM portal_closings').get().n,1);assert.equal(db.prepare('SELECT phase FROM portal_briefs WHERE lead_id=?').get(ownLead).phase,'Won');
 assert.equal((await call('/api/sales/close',{lead:ownLead,unit:'A1',amount:315000,version:2,confirmedContract:true},admin)).status,409);
 console.log('Sales platform tests passed: scoped buyer data, hold concurrency, signed document permissions, private proposals, optional analytics, revocation, guarded closings, real costs and unconfigured AI.');db.close();})().catch(e=>{console.error(e);process.exit(1)});

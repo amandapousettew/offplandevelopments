@@ -100,3 +100,10 @@ body:has(.enquiry-form :is(input, textarea, select):focus) .floating-whatsapp { 
 .pill>svg{display:none}.pill.dark,.pill.light,.heroText .pill.light{background:transparent;color:#292929;border-color:#444}.pill:hover,.button:hover,.pill.dark:hover,.pill.light:hover{background:#292929;color:white;filter:none}.pill:focus-visible,.button:focus-visible{outline:2px solid #777;outline-offset:5px}.pill:disabled,.button:disabled{opacity:.5;cursor:default}.pill:disabled:hover,.button:disabled:hover{background:transparent;color:#292929}
 .hero .heroText .pill,.partner .pill{color:white;border-color:#bbb;background:transparent}.hero .heroText .pill::after,.partner .pill::after{border-color:#aaa}.hero .heroText .pill:hover,.partner .pill:hover{background:#fafafa;color:#292929}.heroText .pill,.heroText .pill.light{padding:0 0 0 20px;min-height:57px;font-size:11px}.actions .headerBooking{padding-left:20px;font-size:11px}.unitCard .pill{white-space:normal;text-align:left}.wishNavigation .pill{max-width:100%}.mobileMenuTools .pill{font-size:11px}
 @media(prefers-reduced-motion:reduce){.pill,.button,.pill::after,.button::after{transition:none}}
+
+/* Quieter editorial treatment, retaining the agreed 20px text inset. */
+.pill,.button,.pill.dark,.pill.light,.heroText .pill,.heroText .pill.light,.actions .headerBooking,.mobileMenuTools .pill{min-height:46px;padding-left:20px;border-top:0;border-bottom:1px solid #b6b6b6;letter-spacing:.01em;text-transform:none;font-size:13px;font-weight:400;gap:14px;background:transparent;color:#333;box-shadow:none}
+.pill::after,.button::after{width:38px;flex-basis:38px;min-height:45px;border-left:0;font-size:17px;color:inherit}
+.pill:hover,.button:hover,.pill.dark:hover,.pill.light:hover{background:#00000006;color:#111;filter:none}
+.hero .heroText .pill,.partner .pill{color:#fff;border-top:0;border-bottom:1px solid #ffffff80;background:transparent}.hero .heroText .pill::after,.partner .pill::after{border-left:0}.hero .heroText .pill:hover,.partner .pill:hover{background:#ffffff12;color:white}
+.pill:focus-visible,.button:focus-visible{outline:2px solid #777;outline-offset:4px}

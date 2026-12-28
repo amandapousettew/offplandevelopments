@@ -180,3 +180,13 @@ footer .brand img{width:235px;height:65px}
 .pill>svg{display:none}.pill.dark,.pill.light,.heroText .pill.light{background:transparent;color:#292929;border-color:#444}.pill:hover,.button:hover,.pill.dark:hover,.pill.light:hover{background:#292929;color:white;filter:none}.pill:focus-visible,.button:focus-visible{outline:2px solid #777;outline-offset:5px}.pill:disabled,.button:disabled{opacity:.5;cursor:default}.pill:disabled:hover,.button:disabled:hover{background:transparent;color:#292929}
 .hero .heroText .pill,.partner .pill{color:white;border-color:#bbb;background:transparent}.hero .heroText .pill::after,.partner .pill::after{border-color:#aaa}.hero .heroText .pill:hover,.partner .pill:hover{background:#fafafa;color:#292929}.heroText .pill,.heroText .pill.light{padding:0 0 0 20px;min-height:57px;font-size:11px}.actions .headerBooking{padding-left:20px;font-size:11px}.unitCard .pill{white-space:normal;text-align:left}.wishNavigation .pill{max-width:100%}.mobileMenuTools .pill{font-size:11px}
 @media(prefers-reduced-motion:reduce){.pill,.button,.pill::after,.button::after{transition:none}}
+
+/* Quieter editorial treatment, retaining the agreed 20px text inset. */
+.pill,.button,.pill.dark,.pill.light,.heroText .pill,.heroText .pill.light,.actions .headerBooking,.mobileMenuTools .pill{min-height:46px;padding-left:20px;border-top:0;border-bottom:1px solid #b6b6b6;letter-spacing:.01em;text-transform:none;font-size:13px;font-weight:400;gap:14px;background:transparent;color:#333;box-shadow:none}
+.pill::after,.button::after{width:38px;flex-basis:38px;min-height:45px;border-left:0;font-size:17px;color:inherit}
+.pill:hover,.button:hover,.pill.dark:hover,.pill.light:hover{background:#00000006;color:#111;filter:none}
+.hero .heroText .pill,.partner .pill{color:#fff;border-top:0;border-bottom:1px solid #ffffff80;background:transparent}.hero .heroText .pill::after,.partner .pill::after{border-left:0}.hero .heroText .pill:hover,.partner .pill:hover{background:#ffffff12;color:white}
+.pill:focus-visible,.button:focus-visible{outline:2px solid #777;outline-offset:4px}
+/* Keep search-select chevrons comfortably inset from the right edge. */
+.collectionTools select,.filterPanel select{appearance:none;-webkit-appearance:none;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23444444' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:16px 16px;background-position:right 18px center}
+@media(forced-colors:active){.collectionTools select,.filterPanel select{appearance:auto;-webkit-appearance:auto;background-image:none}}

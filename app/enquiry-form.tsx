@@ -1,3 +1,4 @@
+import websiteCopy from "./website-copy.json";
 import {useState,type FormEvent} from "react";
 import {languageNames} from "./lang";
 import {useLanguage} from "./language";
@@ -34,6 +35,7 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
  const [state,setState]=useState<"idle"|"sending"|"ok"|"error">("idle");
  const [selected,setSelected]=useState(initialIds);
  const chosen=projects.filter(project=>selected.includes(project.id));
+ const c=websiteCopy[lang],agency=kind==="Agency partner";
  const reservation=kind==="Reservation";
  const home=reservation?publishedUnits.find(unit=>unit.id===reservationUnitId&&chosen.some(p=>p.code===unit.project)):undefined;
  const hasProject=initialIds.length>0;
@@ -51,7 +53,8 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
   const values=new FormData(event.currentTarget);
   const project=chosen.map(item=>item.name).join(", ");
   const unitReferences=home?chosen[0].name+" / "+home.reference+" / "+home.id:chosen.flatMap(item=>publishedUnits.filter(unit=>unit.project===item.code&&item.preferences.units?.includes(unit.id)).map(unit=>item.name+" / "+unit.reference+" / "+unit.id)).join("\n");
-  const projectDetails=[home&&"Reservation request: "+tr(home.name)+" / EUR "+home.price,searchBrief?.text,chosen.map(item=>[item.name,...preferenceLines(reservation?{units:[],documents:[],rooms:[],features:[],note:""}:item.preferences,lang)].join("\n")).join("\n\n"),unitReferences].filter(Boolean).join("\n\n");
+  const registration=agency?[c.buyerName+": "+values.get("buyer_name"),c.nationality+": "+values.get("buyer_nationality"),c.phoneDigits+": "+values.get("buyer_phone_digits"),c.emailCharacters+": "+values.get("buyer_email_characters")].join("\n"):"";
+  const projectDetails=[registration,home&&"Reservation request: "+tr(home.name)+" / EUR "+home.price,searchBrief?.text,chosen.map(item=>[item.name,...preferenceLines(reservation?{units:[],documents:[],rooms:[],features:[],note:""}:item.preferences,lang)].join("\n")).join("\n\n"),unitReferences].filter(Boolean).join("\n\n");
   const payload={
    name:values.get("name"),
    email:values.get("email"),
@@ -66,6 +69,7 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
    buyer_type:searchBrief?.role||"",
    reservation_request:reservation,
    kind,
+   ...(agency?{buyer_name:values.get("buyer_name"),buyer_nationality:values.get("buyer_nationality"),buyer_phone_digits:values.get("buyer_phone_digits"),buyer_email_characters:values.get("buyer_email_characters")} : {}),
    updates:values.has("updates"),
   };
   setState("sending");
@@ -106,6 +110,7 @@ export function EnquiryForm({kind,projects,initialIds=[],initialMessage,onSucces
     <label>{tr("Email")}<input name="email" type="email" autoComplete="email" required maxLength={254}/></label>
     <label>{tr("Phone (optional)")}<input name="phone" type="tel" autoComplete="tel" maxLength={40}/></label>
     {(["Agency partner","Developer"].includes(kind)||searchBrief?.role==="agent")&&<label>{tr("Company")}<input required={!searchBrief} name="company" maxLength={200}/></label>}
+    {agency&&<fieldset className="agentRegistration"><legend>{c.registerBuyer}</legend><label>{c.buyerName}<input name="buyer_name" required maxLength={150}/></label><label>{c.nationality}<input name="buyer_nationality" required maxLength={100}/></label><label>{c.phoneDigits}<input name="buyer_phone_digits" inputMode="numeric" pattern="[0-9]{5}" required minLength={5} maxLength={5}/></label><label>{c.emailCharacters}<input name="buyer_email_characters" required minLength={5} maxLength={5}/></label><p className="fine">{c.registrationNote}</p></fieldset>}
     <label>{tr("Preferred contact language")}
      <select name="language" defaultValue={languages.includes(languageNames[lang])?languageNames[lang]:"English"}>{languages.map(language=><option key={language}>{language}</option>)}</select>
     </label>

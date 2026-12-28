@@ -1,0 +1,716 @@
+{
+  "en": {
+    "heroStrong": "New-build holiday homes",
+    "heroLight": "across Europe",
+    "heroSubtitle": "Starting with handpicked off-plan developments in Spain and Portugal, direct from the developer.",
+    "heroButton": "Explore projects",
+    "collectionTitle": "Find a new-build home that fits your plans",
+    "collectionIntro": "Browse off-plan developments across Spain and Portugal, compare layouts and starting prices, or tell us what you’re looking for and let our team shortlist the best matches.",
+    "availability": "Prices and availability are confirmed directly with each developer on enquiry.",
+    "whyEyebrow": "Why off-plan",
+    "whyTitle": "Step in early — before completion",
+    "whyPoints": [
+      [
+        "Potential value growth",
+        "Buying before completion can offer potential for value growth. A 5–15% increase is an illustrative scenario, not a forecast or guarantee. Property values can also fall."
+      ],
+      [
+        "Modern standards & personalisation",
+        "Early buyers can explore layouts, orientations and finishes in new developments built to current energy and building standards. Choices depend on the project and construction stage."
+      ],
+      [
+        "Staged payments & financing",
+        "Payments can be spread across construction milestones. Financing may cover up to 70% of the purchase price, subject to the lender’s criteria, valuation and your circumstances."
+      ]
+    ],
+    "financeNote": "Tell us your situation during an introduction call and we can point you toward mortgage options for Spain or Portugal. Lending terms and approval are determined by the lender.",
+    "aboutEyebrow": "About OffplanDevelopments",
+    "aboutTitle": "Buying off-plan abroad, with personal guidance from A to Z",
+    "aboutIntro": "Buying a new-build home in another country is a big decision. We work directly with developers in Spain and Portugal and guide you personally through every step — from your first shortlist to the handover of the keys — in English, Dutch or Swedish.",
+    "aboutSteps": [
+      [
+        "Start with your plans",
+        "Tell us where you want to buy, how you plan to use the home and your budget. We shortlist developments that fit, including any personal-use or rental rules."
+      ],
+      [
+        "Get verified developer details",
+        "Pick a project and layout. We confirm availability, full pricing including applicable VAT, floor plans, specifications and payment schedules directly with the developer."
+      ],
+      [
+        "One personal contact from A to Z",
+        "From viewings, financing introductions and developer questions to reservation and closing, we stay by your side throughout the process."
+      ]
+    ],
+    "agentsHeading": "Your local partner for new-build sales in Spain and Portugal",
+    "agentsBody": "Have clients looking for a new-build home abroad? Partner with us, register your buyer and let our local team handle the process from A to Z while you earn 50% of the commission.",
+    "agentsButton": "Partner with us",
+    "agentsTitle": "Offer new-build homes in Spain and Portugal — with a local partner on the ground",
+    "agentsIntro": "OffplanDevelopments partners with estate agents across Europe, including the Netherlands, Sweden, Germany and the UK. You bring the client; we handle the local process directly with the developer.",
+    "agentsSteps": [
+      [
+        "Register your buyer",
+        "Send their full name, nationality, five digits of their phone number and five characters of their email address. We check whether the buyer is already registered and confirm the introduction."
+      ],
+      [
+        "We handle the process from A to Z",
+        "Once confirmed, our local team coordinates matching projects, developer availability and viewings through to reservation and closing."
+      ],
+      [
+        "50/50 commission split",
+        "Once a deal closes and the developer commission has been paid, you invoice us for 50% of that commission, under the agreed partner terms."
+      ]
+    ],
+    "developersTitle": "Reach international buyers for your new-build projects",
+    "developersIntro": "On local property portals, off-plan developments can be easy to miss for buyers searching from abroad. OffplanDevelopments gives your project exposure to international buyers across Europe, whether you are building a single villa or a large residential development.",
+    "developersButton": "Introduce your development",
+    "developersPoints": [
+      [
+        "Direct international marketing",
+        "Targeted campaigns across social media and online channels for buyers looking for holiday and investment homes in Spain and Portugal."
+      ],
+      [
+        "European partner-agency network",
+        "We build partnerships with estate agents in the Netherlands, Sweden, Germany, the UK and beyond to introduce your project to clients looking to buy abroad."
+      ],
+      [
+        "Full A-to-Z buyer handling",
+        "We handle enquiries, qualification, viewings and follow-up in English, Dutch or Swedish, helping buyers prepare for the next step."
+      ],
+      [
+        "From one home to full developments",
+        "From a bespoke home to hundreds of units, we tailor the collaboration to your sales timeline."
+      ]
+    ],
+    "faq": [
+      [
+        "Where are your developments located?",
+        "We currently focus on off-plan new-build developments in Spain and Portugal, with plans to expand across Europe. Browse by town or region, or open the map to explore locations."
+      ],
+      [
+        "Why buy off-plan instead of a turnkey home?",
+        "Buying before completion can offer early pricing, modern standards and a choice of layouts. A 5–15% value increase can be explored as an illustrative scenario; it is not a forecast or guaranteed return. Values and resale opportunities depend on the market and project."
+      ],
+      [
+        "Is financing available for international buyers?",
+        "Financing may cover up to 70% of the purchase price, depending on the lender, valuation and your circumstances. Tell us your situation during an introduction call so we can point you toward relevant options."
+      ],
+      [
+        "How do I check pricing and availability?",
+        "Open a development, choose a layout and send an enquiry. We confirm availability, pricing including applicable VAT, floor plans, specifications and payment schedules directly with the developer."
+      ],
+      [
+        "How close is each project to the beach and airport?",
+        "Open the Area guide for nearby beaches, public transport and airport routes. Ask us for travel details from a specific home; map distances may use the town centre as a reference."
+      ],
+      [
+        "Do you work with international estate agents?",
+        "Yes. Our For estate agents page explains buyer registration and the 50/50 commission split under the agreed partner terms."
+      ]
+    ],
+    "updatesTitle": "Be first to hear about new launches",
+    "updatesBody": "Get notified when new off-plan developments open for sale in Spain, Portugal and across Europe.",
+    "buyerName": "Buyer’s full name",
+    "nationality": "Buyer’s nationality",
+    "phoneDigits": "Five digits of the buyer’s phone number",
+    "emailCharacters": "Five characters of the buyer’s email address",
+    "registrationNote": "These buyer details are used to check an introduction. Sending this form does not automatically register or approve a buyer; our team confirms the result.",
+    "registerBuyer": "Register your buyer",
+    "floor": "Floor",
+    "searchArea": "Search this area"
+  },
+  "sv": {
+    "heroStrong": "Nybyggda semesterbostäder",
+    "heroLight": "i hela Europa",
+    "heroSubtitle": "Vi börjar med utvalda nyproduktionsprojekt i Spanien och Portugal, direkt från utvecklaren.",
+    "heroButton": "Utforska projekten",
+    "collectionTitle": "Hitta en nybyggd bostad som passar dina planer",
+    "collectionIntro": "Utforska nyproduktion i Spanien och Portugal, jämför planlösningar och frånpriser eller berätta vad du söker så hjälper vi dig välja passande projekt.",
+    "availability": "Pris och tillgänglighet bekräftas direkt med respektive utvecklare vid förfrågan.",
+    "whyEyebrow": "Varför köpa på ritning?",
+    "whyTitle": "Kom in tidigt — före färdigställandet",
+    "whyPoints": [
+      [
+        "Möjlighet till värdeökning",
+        "Ett köp före färdigställandet kan ge möjlighet till värdeökning. En ökning på 5–15 % är ett illustrativt scenario, ingen prognos eller garanti. Fastighetsvärden kan även sjunka."
+      ],
+      [
+        "Modern standard och personliga val",
+        "Tidiga köpare kan utforska planlösningar, väderstreck och materialval i projekt som byggs enligt aktuella energi- och byggkrav. Valmöjligheterna beror på projekt och byggskede."
+      ],
+      [
+        "Delbetalningar och finansiering",
+        "Betalningen kan delas upp efter byggmilstolpar. Finansiering kan omfatta upp till 70 % av köpeskillingen, beroende på långivarens villkor, värdering och din situation."
+      ]
+    ],
+    "financeNote": "Berätta om din situation under ett introduktionssamtal så kan vi hänvisa till alternativ för bolån i Spanien eller Portugal. Långivaren beslutar om villkor och godkännande.",
+    "aboutEyebrow": "Om OffplanDevelopments",
+    "aboutTitle": "Köp nyproduktion utomlands med personlig hjälp från början till slut",
+    "aboutIntro": "Att köpa en nybyggd bostad i ett annat land är ett stort beslut. Vi arbetar direkt med utvecklare i Spanien och Portugal och hjälper dig genom processen, från första urvalet till nyckelöverlämningen, på engelska, nederländska eller svenska.",
+    "aboutSteps": [
+      [
+        "Börja med dina planer",
+        "Berätta var du vill köpa, hur bostaden ska användas och din budget. Vi väljer ut passande projekt och går igenom regler för eget bruk och uthyrning."
+      ],
+      [
+        "Få uppgifter från utvecklaren",
+        "Välj projekt och planlösning. Vi bekräftar tillgänglighet, pris inklusive tillämplig moms, planer, specifikationer och betalningssteg med utvecklaren."
+      ],
+      [
+        "En personlig kontakt hela vägen",
+        "Från visningar, kontakt med långivare och frågor till utvecklaren till reservation och avslut finns vi vid din sida."
+      ]
+    ],
+    "agentsHeading": "Din lokala partner för nyproduktion i Spanien och Portugal",
+    "agentsBody": "Har du kunder som söker en nybyggd bostad utomlands? Samarbeta med oss, registrera din köpare och låt vårt lokala team sköta processen medan du får 50 % av provisionen.",
+    "agentsButton": "Bli samarbetspartner",
+    "agentsTitle": "Erbjud nyproduktion i Spanien och Portugal med en lokal partner på plats",
+    "agentsIntro": "OffplanDevelopments samarbetar med mäklare i Europa, bland annat Nederländerna, Sverige, Tyskland och Storbritannien. Du kommer med kunden; vi sköter den lokala processen direkt med utvecklaren.",
+    "agentsSteps": [
+      [
+        "Registrera din köpare",
+        "Skicka fullständigt namn, nationalitet, fem siffror i telefonnumret och fem tecken i mejladressen. Vi kontrollerar om köparen redan är registrerad och bekräftar introduktionen."
+      ],
+      [
+        "Vi sköter processen från början till slut",
+        "Efter bekräftelse samordnar vårt lokala team projekturval, tillgänglighet och visningar fram till reservation och avslut."
+      ],
+      [
+        "Provisionen delas 50/50",
+        "När affären är avslutad och utvecklarens provision har betalats fakturerar du oss för 50 % av provisionen enligt överenskomna partnervillkor."
+      ]
+    ],
+    "developersTitle": "Nå internationella köpare med dina nyproduktionsprojekt",
+    "developersIntro": "Nyproduktion kan vara svår att hitta på lokala bostadsportaler för köpare som söker från andra länder. OffplanDevelopments hjälper ditt projekt att nå köpare i Europa, oavsett om du bygger en villa eller ett större bostadsprojekt.",
+    "developersButton": "Presentera ditt projekt",
+    "developersPoints": [
+      [
+        "Direkt internationell marknadsföring",
+        "Riktade kampanjer i sociala medier och digitala kanaler för köpare som söker semester- och investeringsbostäder i Spanien och Portugal."
+      ],
+      [
+        "Europeiskt mäklarnätverk",
+        "Vi bygger samarbeten med mäklare i Nederländerna, Sverige, Tyskland, Storbritannien och fler länder för att presentera projekten för utlandsköpare."
+      ],
+      [
+        "Personlig köparhantering hela vägen",
+        "Vi hanterar förfrågningar, behov, visningar och uppföljning på engelska, nederländska eller svenska och hjälper köparna inför nästa steg."
+      ],
+      [
+        "Från en bostad till hela projekt",
+        "Från en specialbyggd villa till hundratals bostäder anpassar vi samarbetet till din försäljningsplan."
+      ]
+    ],
+    "faq": [
+      [
+        "Var ligger era projekt?",
+        "Vi fokuserar på nyproduktion i Spanien och Portugal och planerar att växa i Europa. Sök på ort eller region eller öppna kartan."
+      ],
+      [
+        "Varför köpa på ritning i stället för en färdig bostad?",
+        "Ett tidigt köp kan ge tillgång till lanseringspriser, modern standard och fler planlösningar. En värdeökning på 5–15 % kan användas som ett illustrativt scenario, men är ingen prognos eller garanterad avkastning. Värde och möjlighet till vidareförsäljning beror på marknad och projekt."
+      ],
+      [
+        "Kan internationella köpare få finansiering?",
+        "Finansiering kan omfatta upp till 70 % av köpeskillingen beroende på långivare, värdering och din situation. Berätta om dina förutsättningar under ett introduktionssamtal."
+      ],
+      [
+        "Hur kontrollerar jag pris och tillgänglighet?",
+        "Öppna ett projekt, välj planlösning och skicka en förfrågan. Vi bekräftar tillgänglighet, pris inklusive tillämplig moms, planer, specifikationer och betalningssteg med utvecklaren."
+      ],
+      [
+        "Hur nära ligger strand och flygplats?",
+        "Öppna områdesguiden för stränder, kollektivtrafik och flygplatsrutter. Fråga oss om resvägen från en viss bostad; kartans avstånd kan utgå från ortens centrum."
+      ],
+      [
+        "Samarbetar ni med internationella mäklare?",
+        "Ja. På sidan För mäklare finns köparregistrering och information om provisionsdelningen 50/50 enligt överenskomna partnervillkor."
+      ]
+    ],
+    "updatesTitle": "Hör om nya lanseringar först",
+    "updatesBody": "Få besked när nya projekt öppnar för försäljning i Spanien, Portugal och övriga Europa.",
+    "buyerName": "Köparens fullständiga namn",
+    "nationality": "Köparens nationalitet",
+    "phoneDigits": "Fem siffror i köparens telefonnummer",
+    "emailCharacters": "Fem tecken i köparens mejladress",
+    "registrationNote": "Uppgifterna används för att kontrollera en introduktion. Formuläret registrerar eller godkänner inte köparen automatiskt; vårt team bekräftar resultatet.",
+    "registerBuyer": "Registrera din köpare",
+    "floor": "Våning",
+    "searchArea": "Sök i området"
+  },
+  "nl": {
+    "heroStrong": "Nieuwbouwvakantiewoningen",
+    "heroLight": "in heel Europa",
+    "heroSubtitle": "We beginnen met zorgvuldig gekozen nieuwbouwprojecten in Spanje en Portugal, rechtstreeks van de ontwikkelaar.",
+    "heroButton": "Ontdek de projecten",
+    "collectionTitle": "Vind een nieuwbouwwoning die bij je plannen past",
+    "collectionIntro": "Bekijk nieuwbouwprojecten in Spanje en Portugal, vergelijk indelingen en vanafprijzen of vertel ons wat je zoekt. Ons team stelt passende projecten voor.",
+    "availability": "Prijzen en beschikbaarheid worden bij je aanvraag rechtstreeks met de ontwikkelaar bevestigd.",
+    "whyEyebrow": "Waarom op plan kopen?",
+    "whyTitle": "Stap vroeg in — vóór de oplevering",
+    "whyPoints": [
+      [
+        "Kans op waardestijging",
+        "Kopen vóór oplevering kan kansen op waardestijging bieden. Een stijging van 5–15% is een illustratief scenario, geen voorspelling of garantie. Vastgoed kan ook in waarde dalen."
+      ],
+      [
+        "Moderne normen en persoonlijke keuzes",
+        "Vroege kopers kunnen indelingen, oriëntaties en afwerkingen verkennen in projecten die aan actuele energie- en bouwnormen voldoen. Keuzes hangen af van het project en de bouwfase."
+      ],
+      [
+        "Gefaseerde betalingen en financiering",
+        "Betalingen kunnen over bouwmijlpalen worden verdeeld. Financiering kan tot 70% van de koopprijs bedragen, afhankelijk van de geldverstrekker, taxatie en je situatie."
+      ]
+    ],
+    "financeNote": "Vertel ons tijdens een kennismakingsgesprek over je situatie. We kunnen je verwijzen naar hypotheekmogelijkheden in Spanje of Portugal. De geldverstrekker bepaalt de voorwaarden en goedkeuring.",
+    "aboutEyebrow": "Over OffplanDevelopments",
+    "aboutTitle": "Nieuwbouw kopen in het buitenland, met persoonlijke begeleiding van A tot Z",
+    "aboutIntro": "Een nieuwbouwwoning kopen in een ander land is een grote stap. We werken rechtstreeks met ontwikkelaars in Spanje en Portugal en begeleiden je van de eerste selectie tot de sleuteloverdracht, in het Engels, Nederlands of Zweeds.",
+    "aboutSteps": [
+      [
+        "Begin bij je plannen",
+        "Vertel waar je wilt kopen, hoe je de woning wilt gebruiken en wat je budget is. We selecteren passende projecten en bespreken regels voor eigen gebruik en verhuur."
+      ],
+      [
+        "Ontvang bevestigde projectgegevens",
+        "Kies een project en indeling. We bevestigen beschikbaarheid, prijzen inclusief toepasselijke btw, plattegronden, specificaties en betalingsschema’s met de ontwikkelaar."
+      ],
+      [
+        "Eén persoonlijk contact van A tot Z",
+        "Van bezichtigingen, hypotheekintroducties en vragen aan de ontwikkelaar tot reservering en afronding blijven we betrokken."
+      ]
+    ],
+    "agentsHeading": "Je lokale partner voor nieuwbouwverkopen in Spanje en Portugal",
+    "agentsBody": "Heb je klanten die nieuwbouw zoeken in het buitenland? Werk met ons samen, meld je koper aan en laat ons lokale team het proces begeleiden terwijl jij 50% van de commissie ontvangt.",
+    "agentsButton": "Word partner",
+    "agentsTitle": "Bied nieuwbouw in Spanje en Portugal aan met een lokale partner ter plaatse",
+    "agentsIntro": "OffplanDevelopments werkt samen met makelaars in Europa, waaronder Nederland, Zweden, Duitsland en het VK. Jij brengt de klant; wij begeleiden het lokale proces rechtstreeks met de ontwikkelaar.",
+    "agentsSteps": [
+      [
+        "Meld je koper aan",
+        "Stuur de volledige naam, nationaliteit, vijf cijfers van het telefoonnummer en vijf tekens van het e-mailadres. We controleren of de koper al is geregistreerd en bevestigen de introductie."
+      ],
+      [
+        "Wij begeleiden van A tot Z",
+        "Na bevestiging coördineert ons lokale team de projectselectie, beschikbaarheid en bezichtigingen tot en met reservering en afronding."
+      ],
+      [
+        "Commissieverdeling 50/50",
+        "Zodra de verkoop is afgerond en de ontwikkelaarscommissie is betaald, factureer je ons voor 50% van die commissie volgens de afgesproken partnervoorwaarden."
+      ]
+    ],
+    "developersTitle": "Bereik internationale kopers voor je nieuwbouwprojecten",
+    "developersIntro": "Voor buitenlandse kopers zijn nieuwbouwprojecten op lokale woningportalen soms lastig te vinden. OffplanDevelopments brengt je project onder de aandacht van kopers in Europa, van één villa tot een groot woonproject.",
+    "developersButton": "Introduceer je project",
+    "developersPoints": [
+      [
+        "Directe internationale marketing",
+        "Gerichte campagnes op sociale media en online kanalen voor kopers van vakantie- en investeringswoningen in Spanje en Portugal."
+      ],
+      [
+        "Europees makelaarsnetwerk",
+        "We bouwen samenwerkingen op met makelaars in Nederland, Zweden, Duitsland, het VK en andere landen om je project aan buitenlandse kopers te presenteren."
+      ],
+      [
+        "Begeleiding van A tot Z",
+        "We behandelen aanvragen, kwalificatie, bezichtigingen en opvolging in het Engels, Nederlands of Zweeds en helpen kopers zich op de volgende stap voor te bereiden."
+      ],
+      [
+        "Van één woning tot hele projecten",
+        "Van een woning op maat tot honderden woningen: we stemmen de samenwerking af op je verkoopplanning."
+      ]
+    ],
+    "faq": [
+      [
+        "Waar liggen jullie projecten?",
+        "We richten ons op nieuwbouw op plan in Spanje en Portugal en willen uitbreiden in Europa. Zoek op plaats of regio of open de kaart."
+      ],
+      [
+        "Waarom op plan kopen in plaats van een bestaande woning?",
+        "Vroeg kopen kan toegang bieden tot introductieprijzen, moderne normen en meer indelingen. Een waardestijging van 5–15% kan als illustratief scenario worden onderzocht; het is geen voorspelling of gegarandeerd rendement. Waarde en verkoopmogelijkheden hangen af van markt en project."
+      ],
+      [
+        "Is financiering mogelijk voor buitenlandse kopers?",
+        "Financiering kan tot 70% van de koopprijs bedragen, afhankelijk van de geldverstrekker, taxatie en je situatie. Bespreek je mogelijkheden tijdens een kennismakingsgesprek."
+      ],
+      [
+        "Hoe controleer ik prijs en beschikbaarheid?",
+        "Open een project, kies een indeling en stuur een aanvraag. We bevestigen beschikbaarheid, prijzen inclusief toepasselijke btw, plattegronden, specificaties en betalingsschema’s met de ontwikkelaar."
+      ],
+      [
+        "Hoe dichtbij zijn het strand en de luchthaven?",
+        "Bekijk de gebiedsgids voor stranden, openbaar vervoer en luchthavenroutes. Vraag naar de route vanaf een specifieke woning; kaartafstanden kunnen vanaf het centrum zijn gemeten."
+      ],
+      [
+        "Werken jullie met internationale makelaars?",
+        "Ja. Op Voor makelaars vind je informatie over koperregistratie en de commissieverdeling van 50/50 volgens de afgesproken partnervoorwaarden."
+      ]
+    ],
+    "updatesTitle": "Hoor als eerste over nieuwe projecten",
+    "updatesBody": "Ontvang bericht wanneer nieuwe projecten in Spanje, Portugal en de rest van Europa in verkoop gaan.",
+    "buyerName": "Volledige naam van de koper",
+    "nationality": "Nationaliteit van de koper",
+    "phoneDigits": "Vijf cijfers van het telefoonnummer van de koper",
+    "emailCharacters": "Vijf tekens van het e-mailadres van de koper",
+    "registrationNote": "Deze gegevens dienen om een introductie te controleren. Het formulier registreert of accepteert een koper niet automatisch; ons team bevestigt de uitkomst.",
+    "registerBuyer": "Meld je koper aan",
+    "floor": "Verdieping",
+    "searchArea": "Zoek in dit gebied"
+  },
+  "es": {
+    "heroStrong": "Viviendas vacacionales de obra nueva",
+    "heroLight": "en toda Europa",
+    "heroSubtitle": "Empezamos con promociones sobre plano seleccionadas en España y Portugal, directamente del promotor.",
+    "heroButton": "Explorar proyectos",
+    "collectionTitle": "Encuentra una vivienda nueva que encaje con tus planes",
+    "collectionIntro": "Explora promociones en España y Portugal, compara distribuciones y precios desde, o cuéntanos qué buscas para que nuestro equipo seleccione opciones.",
+    "availability": "Los precios y la disponibilidad se confirman directamente con cada promotor al consultar.",
+    "whyEyebrow": "Por qué comprar sobre plano",
+    "whyTitle": "Entra antes — antes de la entrega",
+    "whyPoints": [
+      [
+        "Posible revalorización",
+        "Comprar antes de la entrega puede ofrecer potencial de revalorización. Un aumento del 5–15 % es un escenario ilustrativo, no una previsión ni garantía. El valor también puede bajar."
+      ],
+      [
+        "Normas actuales y personalización",
+        "Los primeros compradores pueden explorar distribuciones, orientaciones y acabados en promociones sujetas a las normas energéticas y de construcción actuales. Las opciones dependen del proyecto y la fase de obra."
+      ],
+      [
+        "Pagos por etapas y financiación",
+        "Los pagos pueden repartirse por hitos de obra. La financiación puede alcanzar el 70 % del precio, según los criterios del prestamista, la tasación y tus circunstancias."
+      ]
+    ],
+    "financeNote": "Cuéntanos tu situación en una llamada inicial para orientarte hacia opciones hipotecarias en España o Portugal. El prestamista decide las condiciones y la aprobación.",
+    "aboutEyebrow": "Sobre OffplanDevelopments",
+    "aboutTitle": "Comprar sobre plano en el extranjero con acompañamiento de principio a fin",
+    "aboutIntro": "Comprar obra nueva en otro país es una decisión importante. Trabajamos directamente con promotores de España y Portugal y te acompañamos desde la selección inicial hasta la entrega de llaves, en inglés, neerlandés o sueco.",
+    "aboutSteps": [
+      [
+        "Empieza por tus planes",
+        "Dinos dónde quieres comprar, cómo utilizarás la vivienda y tu presupuesto. Seleccionamos proyectos y revisamos las normas de uso propio o alquiler."
+      ],
+      [
+        "Recibe datos del promotor",
+        "Elige proyecto y distribución. Confirmamos disponibilidad, precio con el IVA aplicable, planos, especificaciones y calendario de pagos con el promotor."
+      ],
+      [
+        "Un contacto personal de principio a fin",
+        "Te acompañamos en visitas, contactos de financiación, consultas al promotor, reserva y cierre."
+      ]
+    ],
+    "agentsHeading": "Tu socio local para vender obra nueva en España y Portugal",
+    "agentsBody": "¿Tienes clientes que buscan obra nueva en el extranjero? Colabora con nosotros, registra a tu comprador y deja que nuestro equipo local gestione el proceso mientras recibes el 50 % de la comisión.",
+    "agentsButton": "Colabora con nosotros",
+    "agentsTitle": "Ofrece obra nueva en España y Portugal con un socio local",
+    "agentsIntro": "OffplanDevelopments colabora con agencias de Europa, incluidos Países Bajos, Suecia, Alemania y Reino Unido. Tú aportas al cliente; nosotros coordinamos el proceso local directamente con el promotor.",
+    "agentsSteps": [
+      [
+        "Registra a tu comprador",
+        "Envía su nombre completo, nacionalidad, cinco cifras del teléfono y cinco caracteres del correo. Comprobamos si ya está registrado y confirmamos la presentación."
+      ],
+      [
+        "Gestionamos el proceso completo",
+        "Tras la confirmación, coordinamos la selección de proyectos, disponibilidad y visitas hasta la reserva y el cierre."
+      ],
+      [
+        "Comisión al 50/50",
+        "Tras el cierre y el pago de la comisión del promotor, nos facturas el 50 % de esa comisión según las condiciones acordadas."
+      ]
+    ],
+    "developersTitle": "Llega a compradores internacionales para tu obra nueva",
+    "developersIntro": "Para quienes buscan desde otro país, las promociones sobre plano pueden pasar desapercibidas en los portales locales. OffplanDevelopments presenta tu proyecto a compradores de Europa, desde una villa hasta una promoción residencial completa.",
+    "developersButton": "Presenta tu promoción",
+    "developersPoints": [
+      [
+        "Marketing internacional directo",
+        "Campañas en redes sociales y canales digitales para compradores de viviendas vacacionales y de inversión en España y Portugal."
+      ],
+      [
+        "Red europea de agencias",
+        "Desarrollamos colaboraciones con agencias de Países Bajos, Suecia, Alemania, Reino Unido y otros países para presentar tu proyecto a compradores internacionales."
+      ],
+      [
+        "Atención de principio a fin",
+        "Gestionamos consultas, necesidades, visitas y seguimiento en inglés, neerlandés o sueco para preparar el siguiente paso."
+      ],
+      [
+        "Desde una vivienda hasta promociones completas",
+        "Adaptamos la colaboración a tu calendario comercial, tanto para una vivienda a medida como para cientos de unidades."
+      ]
+    ],
+    "faq": [
+      [
+        "¿Dónde están los proyectos?",
+        "Nos centramos en obra nueva sobre plano en España y Portugal, con planes de expansión por Europa. Busca por localidad o región o abre el mapa."
+      ],
+      [
+        "¿Por qué comprar sobre plano?",
+        "La compra temprana puede ofrecer precios de lanzamiento, normas actuales y más distribuciones. Un aumento de valor del 5–15 % es un escenario ilustrativo, no una previsión ni rentabilidad garantizada. El resultado depende del mercado y del proyecto."
+      ],
+      [
+        "¿Hay financiación para compradores internacionales?",
+        "Puede alcanzar el 70 % del precio según el prestamista, la tasación y tus circunstancias. Cuéntanos tu situación en una llamada inicial."
+      ],
+      [
+        "¿Cómo compruebo precio y disponibilidad?",
+        "Abre la promoción, elige distribución y consulta. Confirmamos disponibilidad, precio con IVA aplicable, planos, especificaciones y pagos con el promotor."
+      ],
+      [
+        "¿A qué distancia están la playa y el aeropuerto?",
+        "La guía de zona incluye playas, transporte y rutas al aeropuerto. Pregunta por el trayecto desde una vivienda concreta; las distancias del mapa pueden partir del centro de la localidad."
+      ],
+      [
+        "¿Trabajáis con agencias internacionales?",
+        "Sí. En Para agentes explicamos el registro del comprador y el reparto 50/50 según las condiciones acordadas."
+      ]
+    ],
+    "updatesTitle": "Sé el primero en conocer nuevos lanzamientos",
+    "updatesBody": "Recibe noticias cuando salgan a la venta nuevas promociones en España, Portugal y el resto de Europa.",
+    "buyerName": "Nombre completo del comprador",
+    "nationality": "Nacionalidad del comprador",
+    "phoneDigits": "Cinco cifras del teléfono del comprador",
+    "emailCharacters": "Cinco caracteres del correo del comprador",
+    "registrationNote": "Estos datos permiten comprobar la presentación. El formulario no registra ni aprueba automáticamente al comprador; nuestro equipo confirma el resultado.",
+    "registerBuyer": "Registra a tu comprador",
+    "floor": "Planta",
+    "searchArea": "Buscar en esta zona"
+  },
+  "fr": {
+    "heroStrong": "Des résidences de vacances neuves",
+    "heroLight": "dans toute l’Europe",
+    "heroSubtitle": "Nous commençons par une sélection de programmes sur plan en Espagne et au Portugal, directement auprès des promoteurs.",
+    "heroButton": "Découvrir les programmes",
+    "collectionTitle": "Trouvez un logement neuf adapté à vos projets",
+    "collectionIntro": "Découvrez les programmes en Espagne et au Portugal, comparez les plans et les prix de départ, ou précisez vos souhaits pour recevoir une sélection adaptée.",
+    "availability": "Les prix et disponibilités sont confirmés directement auprès du promoteur lors de votre demande.",
+    "whyEyebrow": "Pourquoi acheter sur plan",
+    "whyTitle": "Entrez tôt — avant la livraison",
+    "whyPoints": [
+      [
+        "Potentiel de valorisation",
+        "Acheter avant la livraison peut offrir un potentiel de valorisation. Une hausse de 5 à 15 % est un scénario illustratif, pas une prévision ni une garantie. Les valeurs peuvent aussi baisser."
+      ],
+      [
+        "Normes actuelles et personnalisation",
+        "Les premiers acheteurs peuvent explorer plans, orientations et finitions dans des programmes soumis aux normes actuelles. Les choix dépendent du programme et de l’avancement des travaux."
+      ],
+      [
+        "Paiements échelonnés et financement",
+        "Les paiements peuvent suivre les étapes du chantier. Un financement pouvant atteindre 70 % du prix dépend du prêteur, de l’évaluation du bien et de votre situation."
+      ]
+    ],
+    "financeNote": "Présentez votre situation lors d’un premier appel. Nous pourrons vous orienter vers des options de prêt en Espagne ou au Portugal. Le prêteur décide des conditions et de l’accord.",
+    "aboutEyebrow": "À propos d’OffplanDevelopments",
+    "aboutTitle": "Acheter sur plan à l’étranger, accompagné de A à Z",
+    "aboutIntro": "Acheter un logement neuf dans un autre pays est une décision importante. Nous travaillons directement avec les promoteurs en Espagne et au Portugal et vous accompagnons de la sélection à la remise des clés, en anglais, néerlandais ou suédois.",
+    "aboutSteps": [
+      [
+        "Partez de vos projets",
+        "Indiquez le lieu, l’usage prévu et votre budget. Nous sélectionnons des programmes et examinons les règles d’usage personnel ou locatif."
+      ],
+      [
+        "Obtenez les informations du promoteur",
+        "Choisissez un programme et un plan. Nous confirmons disponibilité, prix avec TVA applicable, plans, prestations et échéances directement avec le promoteur."
+      ],
+      [
+        "Un interlocuteur de A à Z",
+        "Visites, contacts de financement, questions au promoteur, réservation et signature : nous restons à vos côtés."
+      ]
+    ],
+    "agentsHeading": "Votre partenaire local pour le neuf en Espagne et au Portugal",
+    "agentsBody": "Vos clients cherchent un logement neuf à l’étranger ? Devenez partenaire, présentez votre acheteur et laissez notre équipe locale accompagner le processus en percevant 50 % de la commission.",
+    "agentsButton": "Devenir partenaire",
+    "agentsTitle": "Proposez du neuf en Espagne et au Portugal avec un partenaire sur place",
+    "agentsIntro": "OffplanDevelopments travaille avec des agences européennes, notamment aux Pays-Bas, en Suède, en Allemagne et au Royaume-Uni. Vous apportez le client ; nous coordonnons le processus local avec le promoteur.",
+    "agentsSteps": [
+      [
+        "Présentez votre acheteur",
+        "Envoyez son nom complet, sa nationalité, cinq chiffres de son téléphone et cinq caractères de son e-mail. Nous vérifions son inscription et confirmons la présentation."
+      ],
+      [
+        "Nous accompagnons de A à Z",
+        "Après confirmation, notre équipe coordonne sélection, disponibilité et visites jusqu’à la réservation et à la conclusion."
+      ],
+      [
+        "Partage de commission 50/50",
+        "Une fois la vente conclue et la commission du promoteur reçue, vous nous facturez 50 % de cette commission selon les conditions convenues."
+      ]
+    ],
+    "developersTitle": "Touchez des acheteurs internationaux pour vos programmes neufs",
+    "developersIntro": "Les programmes sur plan peuvent être difficiles à repérer sur les portails locaux depuis l’étranger. OffplanDevelopments présente votre projet aux acheteurs européens, d’une villa à un grand ensemble résidentiel.",
+    "developersButton": "Présenter votre programme",
+    "developersPoints": [
+      [
+        "Marketing international direct",
+        "Campagnes sur les réseaux sociaux et canaux numériques pour les acheteurs de résidences de vacances et d’investissement en Espagne et au Portugal."
+      ],
+      [
+        "Réseau d’agences européen",
+        "Nous développons des partenariats aux Pays-Bas, en Suède, en Allemagne, au Royaume-Uni et ailleurs pour présenter votre programme aux acheteurs internationaux."
+      ],
+      [
+        "Accompagnement de A à Z",
+        "Nous gérons demandes, qualification, visites et suivi en anglais, néerlandais ou suédois pour préparer l’étape suivante."
+      ],
+      [
+        "D’un logement à un programme complet",
+        "Nous adaptons la collaboration à votre calendrier de vente, d’une maison sur mesure à plusieurs centaines de lots."
+      ]
+    ],
+    "faq": [
+      [
+        "Où se trouvent vos programmes ?",
+        "Nous nous concentrons sur le neuf sur plan en Espagne et au Portugal, avec une expansion prévue en Europe. Recherchez une ville ou une région, ou ouvrez la carte."
+      ],
+      [
+        "Pourquoi acheter sur plan ?",
+        "Un achat précoce peut donner accès aux prix de lancement, aux normes modernes et à un choix de plans. Une hausse de 5 à 15 % est un scénario illustratif, pas une prévision ni un rendement garanti. Le résultat dépend du marché et du programme."
+      ],
+      [
+        "Un financement est-il possible pour les acheteurs internationaux ?",
+        "Il peut atteindre 70 % du prix selon le prêteur, l’évaluation du bien et votre situation. Présentez vos besoins lors d’un premier appel."
+      ],
+      [
+        "Comment vérifier prix et disponibilité ?",
+        "Choisissez programme et plan puis envoyez une demande. Nous confirmons disponibilité, prix avec TVA applicable, plans, prestations et échéances avec le promoteur."
+      ],
+      [
+        "La plage et l’aéroport sont-ils proches ?",
+        "Le guide du quartier présente plages, transports et trajets vers l’aéroport. Demandez l’itinéraire depuis un logement précis ; la carte peut prendre le centre-ville comme référence."
+      ],
+      [
+        "Travaillez-vous avec des agences internationales ?",
+        "Oui. La page Pour les agences explique la présentation d’un acheteur et le partage de commission 50/50 selon les conditions convenues."
+      ]
+    ],
+    "updatesTitle": "Découvrez les nouveaux lancements en premier",
+    "updatesBody": "Recevez les nouveautés lorsqu’un programme est mis en vente en Espagne, au Portugal ou ailleurs en Europe.",
+    "buyerName": "Nom complet de l’acheteur",
+    "nationality": "Nationalité de l’acheteur",
+    "phoneDigits": "Cinq chiffres du téléphone de l’acheteur",
+    "emailCharacters": "Cinq caractères de l’e-mail de l’acheteur",
+    "registrationNote": "Ces données permettent de vérifier une présentation. Le formulaire ne valide ni n’inscrit automatiquement l’acheteur ; notre équipe confirme le résultat.",
+    "registerBuyer": "Présenter votre acheteur",
+    "floor": "Étage",
+    "searchArea": "Rechercher dans cette zone"
+  },
+  "pt": {
+    "heroStrong": "Casas de férias novas",
+    "heroLight": "por toda a Europa",
+    "heroSubtitle": "Começamos com empreendimentos em planta selecionados em Espanha e Portugal, diretamente do promotor.",
+    "heroButton": "Explorar projetos",
+    "collectionTitle": "Encontre uma casa nova que se adapte aos seus planos",
+    "collectionIntro": "Explore empreendimentos em Espanha e Portugal, compare plantas e preços desde, ou diga-nos o que procura para receber uma seleção adequada.",
+    "availability": "Os preços e a disponibilidade são confirmados diretamente com cada promotor mediante pedido.",
+    "whyEyebrow": "Porquê comprar em planta",
+    "whyTitle": "Entre mais cedo — antes da conclusão",
+    "whyPoints": [
+      [
+        "Potencial de valorização",
+        "Comprar antes da conclusão pode oferecer potencial de valorização. Uma subida de 5–15% é um cenário ilustrativo, não uma previsão nem garantia. O valor também pode descer."
+      ],
+      [
+        "Normas atuais e personalização",
+        "Os primeiros compradores podem explorar plantas, orientações e acabamentos em projetos sujeitos às normas energéticas e de construção atuais. As opções dependem do projeto e da fase da obra."
+      ],
+      [
+        "Pagamentos faseados e financiamento",
+        "Os pagamentos podem acompanhar as etapas da obra. O financiamento pode atingir 70% do preço, dependendo do financiador, da avaliação e da sua situação."
+      ]
+    ],
+    "financeNote": "Conte-nos a sua situação numa chamada inicial. Podemos indicar opções de crédito para Espanha ou Portugal. O financiador decide as condições e a aprovação.",
+    "aboutEyebrow": "Sobre a OffplanDevelopments",
+    "aboutTitle": "Comprar em planta no estrangeiro, com apoio de A a Z",
+    "aboutIntro": "Comprar uma casa nova noutro país é uma decisão importante. Trabalhamos diretamente com promotores em Espanha e Portugal e acompanhamos a seleção inicial até à entrega das chaves, em inglês, neerlandês ou sueco.",
+    "aboutSteps": [
+      [
+        "Comece pelos seus planos",
+        "Diga-nos onde quer comprar, como pretende usar a casa e o orçamento. Selecionamos projetos e analisamos as regras de uso próprio ou arrendamento."
+      ],
+      [
+        "Obtenha dados do promotor",
+        "Escolha projeto e planta. Confirmamos disponibilidade, preço com IVA aplicável, plantas, especificações e pagamentos diretamente com o promotor."
+      ],
+      [
+        "Um contacto pessoal de A a Z",
+        "Das visitas e contactos de financiamento às perguntas ao promotor, reserva e conclusão, continuamos ao seu lado."
+      ]
+    ],
+    "agentsHeading": "O seu parceiro local para vender construção nova em Espanha e Portugal",
+    "agentsBody": "Tem clientes à procura de uma casa nova no estrangeiro? Colabore connosco, registe o comprador e deixe a nossa equipa local acompanhar o processo enquanto recebe 50% da comissão.",
+    "agentsButton": "Seja nosso parceiro",
+    "agentsTitle": "Ofereça construção nova em Espanha e Portugal com um parceiro local",
+    "agentsIntro": "A OffplanDevelopments colabora com agências europeias, incluindo Países Baixos, Suécia, Alemanha e Reino Unido. Traz o cliente; coordenamos o processo local diretamente com o promotor.",
+    "agentsSteps": [
+      [
+        "Registe o comprador",
+        "Envie nome completo, nacionalidade, cinco algarismos do telefone e cinco caracteres do e-mail. Verificamos se já está registado e confirmamos a apresentação."
+      ],
+      [
+        "Acompanhamos de A a Z",
+        "Após confirmação, a equipa local coordena seleção, disponibilidade e visitas até à reserva e conclusão."
+      ],
+      [
+        "Comissão dividida 50/50",
+        "Após a conclusão da venda e o pagamento da comissão do promotor, fatura-nos 50% dessa comissão segundo os termos acordados."
+      ]
+    ],
+    "developersTitle": "Alcance compradores internacionais para os seus projetos novos",
+    "developersIntro": "Os empreendimentos em planta podem passar despercebidos nos portais locais a quem procura do estrangeiro. A OffplanDevelopments apresenta o projeto a compradores europeus, de uma moradia a um grande empreendimento residencial.",
+    "developersButton": "Apresente o seu empreendimento",
+    "developersPoints": [
+      [
+        "Marketing internacional direto",
+        "Campanhas em redes sociais e canais digitais para compradores de casas de férias e investimento em Espanha e Portugal."
+      ],
+      [
+        "Rede europeia de agências",
+        "Desenvolvemos parcerias nos Países Baixos, Suécia, Alemanha, Reino Unido e outros países para apresentar os projetos a compradores internacionais."
+      ],
+      [
+        "Acompanhamento de A a Z",
+        "Gerimos pedidos, necessidades, visitas e acompanhamento em inglês, neerlandês ou sueco para preparar o próximo passo."
+      ],
+      [
+        "De uma casa a empreendimentos completos",
+        "Adaptamos a colaboração ao calendário comercial, de uma casa personalizada a centenas de frações."
+      ]
+    ],
+    "faq": [
+      [
+        "Onde se encontram os projetos?",
+        "Focamo-nos em construção nova em planta em Espanha e Portugal, com planos de expansão na Europa. Pesquise localidade ou região ou abra o mapa."
+      ],
+      [
+        "Porquê comprar em planta?",
+        "Comprar cedo pode dar acesso a preços de lançamento, normas modernas e mais plantas. Uma valorização de 5–15% é um cenário ilustrativo, não uma previsão nem rentabilidade garantida. O resultado depende do mercado e do projeto."
+      ],
+      [
+        "Há financiamento para compradores internacionais?",
+        "Pode atingir 70% do preço segundo o financiador, a avaliação e a sua situação. Conte-nos os seus planos numa chamada inicial."
+      ],
+      [
+        "Como confirmo preço e disponibilidade?",
+        "Abra o empreendimento, escolha planta e envie um pedido. Confirmamos disponibilidade, preço com IVA aplicável, plantas, especificações e pagamentos com o promotor."
+      ],
+      [
+        "A praia e o aeroporto ficam perto?",
+        "O guia da zona apresenta praias, transportes e percursos até ao aeroporto. Peça o trajeto desde uma casa específica; as distâncias do mapa podem partir do centro da localidade."
+      ],
+      [
+        "Trabalham com agências internacionais?",
+        "Sim. A página Para mediadores explica o registo do comprador e a divisão de comissão 50/50 segundo os termos acordados."
+      ]
+    ],
+    "updatesTitle": "Saiba primeiro dos novos lançamentos",
+    "updatesBody": "Receba novidades quando novos projetos forem colocados à venda em Espanha, Portugal e no resto da Europa.",
+    "buyerName": "Nome completo do comprador",
+    "nationality": "Nacionalidade do comprador",
+    "phoneDigits": "Cinco algarismos do telefone do comprador",
+    "emailCharacters": "Cinco caracteres do e-mail do comprador",
+    "registrationNote": "Estes dados servem para verificar uma apresentação. O formulário não regista nem aprova automaticamente o comprador; a equipa confirma o resultado.",
+    "registerBuyer": "Registe o comprador",
+    "floor": "Piso",
+    "searchArea": "Pesquisar nesta zona"
+  }
+}

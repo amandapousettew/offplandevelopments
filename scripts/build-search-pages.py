@@ -13,6 +13,8 @@ OUTPUT = ROOT / "docs"
 BASE = "https://amandapousettew.github.io/offplandevelopments/"
 PREFIX = urlsplit(BASE).path
 CONFIG = json.loads((ROOT / "app/public-site.json").read_text())
+PRESENTATION=json.loads((ROOT / "app/project-presentation.json").read_text())
+WEBSITE_COPY = json.loads((ROOT / "app/website-copy.json").read_text())
 PROJECTS = json.loads((ROOT / "app/project-data.json").read_text())
 UNITS = json.loads((ROOT / "app/project-units.json").read_text())
 SWEDISH = json.loads((ROOT / "app/sv.json").read_text())
@@ -92,7 +94,7 @@ def page(path, lang, title, description, body, alternates, project=None):
         schema["about"] = {"@type": "Place", "name": project["name"],
                            "address": {"@type": "PostalAddress", "addressLocality": project["town"], "addressCountry": "PT" if project["country"] == "Portugal" else "ES"}}
     schema_text = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
-    nav = "".join(link(path_to(CONFIG[group][lang]), labels[label])
+    nav = link(path_to(CONFIG["developers"][lang]), tr(lang,"For developers")) + "".join(link(path_to(CONFIG[group][lang]), labels[label])
                   for group, label in (("guides", "guide"), ("agents", "agents"), ("investments", "investments")))
     languages = "".join(
         f'<a href="{path_to(alternate)}" lang="{code}" hreflang="{code}"'
@@ -161,6 +163,7 @@ def project_text(project, lang):
     edited = PROJECT_COPY.get(project["slug"], {}).get(lang, {})
     fields = ("description", "bedrooms", "area", "completion", "tax", "source", "payment", "note", "tenure")
     localized = {key: tr(lang,project[key]) for key in fields}
+    for key,value in PRESENTATION.get(project["code"],{}).items():localized[key]=value[lang]
     return {**project, **edited, **localized, "title": project["name"]+" | "+tr(lang,project["type"])+" · "+project["town"]}
 
 
@@ -180,9 +183,14 @@ def shown_price(project, lang):
 
 def date_label(value, lang):
     reviewed = date.fromisoformat(value)
-    if reviewed.month == 11:
-        return f"{reviewed.day} {MONTHS_NOVEMBER[lang]} {reviewed.year}"
-    return reviewed.isoformat()
+    months={
+      "en":["January","February","March","April","May","June","July","August","September","October","November","December"],
+      "sv":["januari","februari","mars","april","maj","juni","juli","augusti","september","oktober","november","december"],
+      "nl":["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"],
+      "es":["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+      "fr":["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],
+      "pt":["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"]}
+    return f"{reviewed.day} {months[lang][reviewed.month-1]} {reviewed.year}"
 
 
 def section(title, body, identifier=""):
@@ -222,22 +230,27 @@ def project_cards(projects, lang):
     return '<div class="card-grid">' + "".join(cards) + '</div>'
 
 
-def field(label, name, input_type="text", required=False, autocomplete="", max_length=150):
+def field(label, name, input_type="text", required=False, autocomplete="", max_length=150, min_length=None, pattern=None):
     req = " required" if required else ""
+    req += (f' minlength="{min_length}"' if min_length else "") + (f' pattern="{escape(pattern,quote=True)}"' if pattern else "")
     complete = f' autocomplete="{autocomplete}"' if autocomplete else ""
     return (f'<label>{escape(label)}<input name="{name}" type="{input_type}" maxlength="{max_length}"'
             f'{complete}{req}></label>')
 
 
-def enquiry_form(lang, *, agent=False, project=None):
+def enquiry_form(lang, *, agent=False, developer=False, project=None):
     words = COPY[lang]["form"]
     recipient = CONFIG["enquiryRecipient"]
     investment = project is not None and project["category"] != "Residential development"
-    kind = "Developer introduction" if agent else "Investment project enquiry" if investment else "Buyer project enquiry"
+    kind = "Developer introduction" if developer else "Agency partner" if agent else "Investment project enquiry" if investment else "Buyer project enquiry"
     subject = "OffplanDevelopments — " + kind
     if project:
         subject += " — " + project["name"]
-    agent_fields = field(words["agency"], "agency", required=True, autocomplete="organization", max_length=200) if agent else ""
+    agent_fields = field(tr(lang,"Company") if developer else words["agency"], "agency", required=True, autocomplete="organization", max_length=200) if agent or developer else ""
+    c=WEBSITE_COPY[lang]
+    registration=""
+    if agent:
+        registration='<fieldset class="wide-field"><legend>'+escape(c['registerBuyer'])+'</legend>'+field(c['buyerName'],'buyer_name',required=True)+field(c['nationality'],'buyer_nationality',required=True,max_length=100)+field(c['phoneDigits'],'buyer_phone_digits',required=True,max_length=5,min_length=5,pattern='[0-9]{5}')+field(c['emailCharacters'],'buyer_email_characters',required=True,max_length=5,min_length=5)+paragraph(c['registrationNote'],'meta')+'</fieldset>'
     target_lang = LANGUAGES[lang]
     intake = ""
     if agent or project is None:
@@ -266,6 +279,7 @@ def enquiry_form(lang, *, agent=False, project=None):
   {field(words["name"], "name", required=True, autocomplete="name")}
   {field(words["email"], "email", "email", required=True, autocomplete="email", max_length=254)}
   {agent_fields}
+  {registration}
   {field(words["phone"], "phone", "tel", autocomplete="tel", max_length=40)}
   {intake}
   {relationship}
@@ -346,18 +360,22 @@ def build_guide(lang):
 
 
 def build_agents(lang):
-    content = COPY[lang]
-    labels = content["labels"]
-    title, heading, description = content["agents"]
-    body = intro(heading, description, labels["agents"], link("#enquiry", labels["ask_intro"], "button"))
-    steps = '<ol class="steps">' + "".join(f'<li><h3>{escape(heading)}</h3>{paragraph(text)}</li>' for heading, text in content["steps"]) + "</ol>"
-    body += section(labels["steps"], steps)
-    projects = [BY_SLUG[slug] for slug in AGENT_PROJECTS]
-    body += section(labels["compare"], project_cards(projects, lang))
-    body += section(labels["ask_intro"], enquiry_form(lang, agent=True), "enquiry")
-    developer = paragraph(labels["developer_text"]) + link(catalogue_url(lang, anchor="partner", enquiry="developer"), labels["developer_cta"])
-    body += section(labels["developer"], developer)
-    page(CONFIG["agents"][lang], lang, title, description, body, CONFIG["agents"])
+    content=COPY[lang]; labels=content['labels']; c=WEBSITE_COPY[lang]
+    body=intro(c['agentsTitle'],c['agentsIntro'],tr(lang,'For estate agents'),link('#enquiry',c['registerBuyer'],'button'))
+    steps='<ol class="steps">'+''.join(f'<li><h3>{escape(h)}</h3>{paragraph(t)}</li>' for h,t in c['agentsSteps'])+'</ol>'
+    body+=section(labels['steps'],steps)
+    body+=section(labels['compare'],project_cards([BY_SLUG[slug] for slug in AGENT_PROJECTS],lang))
+    body+=paragraph(c['availability'],'meta')
+    body+=section(c['registerBuyer'],enquiry_form(lang,agent=True),'enquiry')
+    page(CONFIG['agents'][lang],lang,c['agentsTitle'],c['agentsIntro'],body,CONFIG['agents'])
+
+
+def build_developers(lang):
+    c=WEBSITE_COPY[lang]
+    body=intro(c['developersTitle'],c['developersIntro'],tr(lang,'For developers'),link('#enquiry',c['developersButton'],'button'))
+    body+='<div class="area-grid">'+''.join('<article><h2>'+escape(h)+'</h2>'+paragraph(t)+'</article>' for h,t in c['developersPoints'])+'</div>'
+    body+=section(c['developersButton'],enquiry_form(lang,developer=True),'enquiry')
+    page(CONFIG['developers'][lang],lang,c['developersTitle'],c['developersIntro'],body,CONFIG['developers'])
 
 
 def build_investments(lang):
@@ -379,13 +397,13 @@ def unit_cards(project, lang):
     for unit in homes:
         values = [(tr(lang,"Bedrooms"),str(unit["bedrooms"])),(tr(lang,"Bathrooms"),str(unit["bathrooms"])),
                   (tr(lang,"Usable area"),area(unit["usableArea"])),(tr(lang,"Balcony"),area(unit["balconyArea"])),
-                  (tr(lang,"Level as listed"),tr(lang,unit["level"])),(tr(lang,"Parking"),tr(lang,"Included"))]
+                  (WEBSITE_COPY[lang]["floor"],tr(lang,unit["level"])),(tr(lang,"Parking"),tr(lang,"Included"))]
         if unit["storageArea"] is not None:
             values.append((tr(lang,"Storage"),area(unit["storageArea"])))
         note = paragraph(tr(lang,"Ask us for the confirmed terrace and storage specification."),"meta") if unit["terrace"] else ""
         details = ''.join(f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>' for label,value in values)
         cards.append(f'<article class="unitCard"><img loading="lazy" src="{path_to("project-images/"+unit["image"]+".webp")}" alt="{escape(tr(lang,"Illustrative project render"))}"><div><h3>{escape(tr(lang,unit["name"]))}</h3><strong>{money(unit["price"],lang)}</strong><dl>{details}</dl>{note}<div class="unitActions"><a class="button" href="{catalogue_url(lang, reserve=unit["id"])}">{escape(tr(lang,"Reserve this home"))}</a><a href="#enquiry" data-unit="{unit["id"]}">{escape(tr(lang,"Ask about this home"))}</a></div></div></article>')
-    return section(tr(lang,"Featured homes in this development"),paragraph(tr(lang,"Advertised prices; current availability and the final unit specification must be confirmed."))+ '<div class="unitCards">'+''.join(cards)+'</div>')
+    return section(tr(lang,"Featured homes in this development"),'<div class="unitCards">'+''.join(cards)+'</div>')
 
 
 def build_project(project, lang):
@@ -413,12 +431,10 @@ def build_project(project, lang):
     body += unit_cards(project,lang)
     source = paragraph(labels["source"] + " · " + text["source"], "meta")
     source += paragraph(labels["reviewed"] + " " + date_label(project["reviewed"], lang), "meta")
-    body += section(labels["before"], paragraph(text["note"]) + paragraph(text["payment"]) + source)
+    body += section(labels["before"], paragraph(text["note"]) + paragraph(text["payment"]) + paragraph(WEBSITE_COPY[lang]["availability"],"meta") + source)
     if project["plan"]:
         plan = path_to("project-plans/" + project["plan"] + ".png")
         body += section(labels["plan"], f'<a href="{plan}"><img class="floor-plan" loading="lazy" src="{plan}" alt="{escape(labels["plan"] + ": " + project["name"])}"></a>')
-    if project["country"] == "Portugal":
-        body += paragraph(tr(lang,"Shared level 2 and 3 architectural overviews by Alex Bernardo, arq. Request the exact unit plan and confirmed terrace/storage specification."),"meta")
     body += travel_section(project, lang)
     enquiry_intro = ""
     if residential:
@@ -433,6 +449,7 @@ def main():
     for lang in LANGUAGES:
         build_guide(lang)
         build_agents(lang)
+        build_developers(lang)
         build_investments(lang)
     for project in PROJECTS:
         for lang in LANGUAGES:

@@ -1,3 +1,4 @@
+import presentation from "./project-presentation.json";
 import {useLanguage} from './language';
 import type {wishResults} from './wishlist-model';
 import publicSite from './public-site.json';
@@ -9,7 +10,7 @@ export function ProjectComparison({results}:{results:Result[]}){
   {label:'Starting price for your search',value:(r:Result)=>r.amount===null?tr('Price on request'):price(r.amount)},
   {label:'Bedrooms',value:(r:Result)=>tr(r.project.bedrooms)},
   {label:'Usable / built area',value:(r:Result)=>tr(r.project.area)},
-  {label:'Estimated completion',value:(r:Result)=>tr(r.project.completion)},
+  {label:'Estimated completion',value:(r:Result)=>(presentation as Record<string,{completion?:Record<string,string>}>)[r.project.code]?.completion?.[lang]||tr(r.project.completion)},
   {label:'What still needs checking',value:(r:Result)=>r.check.length?r.check.map(tr).join(', '):tr('Current availability and final terms')},
   {label:'Price and purchase costs',value:(r:Result)=>tr(r.project.tax)},
  ];

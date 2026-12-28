@@ -9,6 +9,7 @@ import {EnquiryForm,type EnquiryKind} from "./enquiry-form";
 import {SourceProjectContent} from "./source-project-content";
 import {publishedUnits} from "./project-unit-data";
 import {Wishlist} from "./wishlist";
+import websiteCopy from "./website-copy.json";
 import {BuyerFaq} from "./buyer-faq";
 import {BuyerGuidance} from "./buyer-guidance";
 import {BookingLink} from "./booking";
@@ -127,6 +128,7 @@ export default function Home({stock,review=false}:{stock:Workspace["stock"];revi
   setType("All");
   setLimit(6);
  };
+ const c=websiteCopy[lang];
  return <>
  <header className="siteHeader" onKeyDown={event=>{
   if(event.key==="Escape"&&menu){
@@ -138,6 +140,7 @@ export default function Home({stock,review=false}:{stock:Workspace["stock"];revi
   <nav id="site-navigation" aria-label={tr("Main navigation")} className={menu?"open":""}>
    <a href="#projekt" onClick={()=>setMenu(false)}>{tr("Developments")}</a>
    <a href={agencyPage} onClick={()=>setMenu(false)}>{tr("For estate agents")}</a>
+   <a href="#developers" onClick={()=>setMenu(false)}>{tr("For developers")}</a>
    <a href="#om" onClick={()=>setMenu(false)}>{tr("About us")}</a>
    {!review&&<a href="/partners">{tr("Partner login")}</a>}
    <div className="mobileMenuTools">
@@ -160,14 +163,16 @@ export default function Home({stock,review=false}:{stock:Workspace["stock"];revi
  <div className="heroText">
   <small className="heroEyebrow" lang={lang}><i aria-hidden="true"/>{tr("Off-plan developments")}</small>
   <h1 className="holidayHeading" lang={lang}>
-   <span>{tr("New dream holiday homes")}</span>{" "}
-   <em>{tr("all over Europe")}</em>
+   <span>{c.heroStrong}</span>{" "}
+   <em>{c.heroLight}</em>
   </h1>
-   <a className="pill light" href="#projekt" onClick={()=>{if(catalogue!=="homes")showCatalogue("homes")}}>{tr("More projects")}</a>
+  <p className="heroSubtitle">{c.heroSubtitle}</p>
+   <a className="pill light" href="#projekt" onClick={()=>{if(catalogue!=="homes")showCatalogue("homes")}}>{c.heroButton}</a>
  </div>
  <div className="heroFoot"><button className="location" onClick={()=>show(hero)}><MapPin size={16}/> {tr(hero.town)}, {tr(hero.region)}</button><div className="slideControls"><span>0{slide+1} / 03</span><button aria-label={tr("Previous image")} onClick={()=>setSlide((slide+2)%3)}><ChevronLeft/></button><button aria-label={tr("Next image")} onClick={()=>setSlide((slide+1)%3)}><ChevronRight/></button></div></div></section>
  <section id="projekt" className="collection"><small className="eyeline">{tr("THE COLLECTION")}</small>
- <div className="collectionHead"><h2>{tr("Off-plan developments")}.</h2><label className="locationSearch compactSearch"><Search size={18}/><input aria-label={tr("Search locations")} type="search" placeholder={tr("Search a town, region or country")} value={query} onChange={e=>{setQuery(e.target.value);setLimit(6)}}/></label></div>
+ <div className="collectionHead"><h2>{c.collectionTitle}</h2><label className="locationSearch compactSearch"><Search size={18}/><input aria-label={tr("Search locations")} type="search" placeholder={tr("Search a town, region or country")} value={query} onChange={e=>{setQuery(e.target.value);setLimit(6)}}/></label></div>
+ <p className="collectionIntro">{c.collectionIntro}</p>
  <div className="catalogueViews collectionSwitch" role="group" aria-label={tr("Catalogue view")}>{([['homes','New homes'],['investments','Investments']] as const).map(([v,label])=><button type="button" key={v} aria-pressed={catalogue===v} onClick={()=>showCatalogue(v)}>{tr(label)}</button>)}</div>
  <p className="catalogueNote">{catalogue==="homes"?tr("Homes to buy for your own use."):tr("Hotel investments, pre-launch investments and tourist apartments. Check the terms for personal use for each project.")} {catalogue==="investments"&&review&&<a className="textlink" href={basePath+publicSite.investments[lang]}>{tr("Read the guide")}</a>}</p>
  <div className="wishlistEntry"><div><h3>{tr("Find a home that fits your plans.")}</h3><p>{tr("Tell us what matters to you. Explore suitable projects and let our team help you narrow down the options.")}</p></div><button type="button" className="pill dark" onClick={startWishlist}>{tr("Find my home")}</button></div>
@@ -178,17 +183,18 @@ export default function Home({stock,review=false}:{stock:Workspace["stock"];revi
  <div id="catalogue-map">{mapOpen&&<LocationMap onClearArea={()=>setBounds(null)} bounds={bounds} onBounds={setBounds} fromPrice={fromPrice} matches={matches} onOpen={p=>{show(p);setTab("Area guide")}}/>}</div>
  <div className="grid">{matches.slice(0,limit).map(p=><article key={p.id}><div className="photo"><button className="picture" onClick={()=>show(p)} aria-label={tr("View")+" "+p.name}><img src={basePath+"project-images/"+p.image+".webp"} loading="lazy" alt={tr("Developer image for")+" "+p.name}/></button><span className="tag">{tr(p.country)}</span></div><div className="place"><MapPin size={14}/>{tr(p.town)} · {tr(p.region)}</div><div className="projectNamePrice"><button className="projectTitle" onClick={()=>show(p)}>{p.name}</button><strong>{fromPrice(p)===null?tr("Price on request"):tr("From")+" "+price(fromPrice(p)!)}{fromPrice(p)!==null&&<span className="priceTaxNote">{tr(listingPriceNote(p))}</span>}</strong></div><div className="facts cardFacts"><span><Building2 size={18}/>{tr(p.type)}</span><span><BedDouble size={18}/>{tr(p.bedrooms)}</span><span><Ruler size={18}/>{cardArea(tr(p.area))}</span></div>{review&&<a className="textlink projectCardLink" onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&e.button===0){e.preventDefault();show(p)}}} href={basePath+projectPage(p.slug,lang)}>{tr("Project details")}</a>}</article>)}</div>
  {!matches.length&&<p>{tr("No developments match your selection.")} <button className="textlink" onClick={resetSearch}>{tr("View all developments")}</button></p>}
- {matches.length>limit&&<button className="pill more" onClick={()=>setLimit(current=>current+6)}>{tr("Show more developments (")}{matches.length-limit})</button>}<p className="fine">{tr("Project information is dated per development. Request current prices and availability.")}</p></section>
+ {matches.length>limit&&<button className="pill more" onClick={()=>setLimit(current=>current+6)}>{tr("Show more developments (")}{matches.length-limit})</button>}<p className="fine">{c.availability}</p></section>
  <section id="partner" className="partner">
-  <div><small>{tr("FOR ESTATE AGENTS")}</small><h2>{tr("Sell new developments in Spain and Portugal from your own office.")}</h2></div>
-  <div>
-   {review?<a className="pill light" href={agencyPage}>{tr("How to work with us")}</a>:<button className="pill light" onClick={()=>openForm("Agency partner")}>{tr("How to work with us")}</button>}
+  <div><small>{tr("FOR ESTATE AGENTS")}</small><h2>{c.agentsHeading}</h2></div>
+  <div><p>{c.agentsBody}</p>
+   {review?<a className="pill light" href={agencyPage}>{c.agentsButton}</a>:<button className="pill light" onClick={()=>openForm("Agency partner")}>{c.agentsButton}</button>}
   </div>
  </section>
  <BuyerGuidance/>
+ <section className="developerSection" id="developers"><small className="eyeline">{tr("For developers")}</small><h2>{c.developersTitle}</h2><p>{c.developersIntro}</p><div className="whyGrid">{c.developersPoints.map(([title,text])=><article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div><a className="pill dark" href={basePath+publicSite.developers[lang]}>{c.developersButton}</a></section>
  <BuyerFaq/>
- <section className="about updates"><div><small>{tr("PROJECT UPDATES")}</small><h2>{tr("The next release.")}</h2><p>{tr("Hear from us when a new development opens for sale.")}</p><button className="textlink" onClick={()=>openForm("Project updates")}>{tr("Sign up for updates")}</button></div></section></main>
- <footer><Brand/><a href={basePath+publicSite.guides.sv} lang="sv">Köparguide på svenska</a><a href={basePath+publicSite.guides.nl} lang="nl">Koopgids in het Nederlands</a>{review&&<a href={agencyPage}>{tr("For estate agents")}</a>}<a href="#faq">{tr("FAQ")}</a><button className="textlink" onClick={()=>openForm("Developer")}>{tr("For developers")}</button><span>© OffplanDevelopments</span></footer>
+ <section className="about updates"><div><small>{tr("PROJECT UPDATES")}</small><h2>{c.updatesTitle}</h2><p>{c.updatesBody}</p><button className="textlink" onClick={()=>openForm("Project updates")}>{tr("Sign up for updates")}</button></div></section></main>
+ <footer><Brand/><a href={basePath+publicSite.guides.sv} lang="sv">Köparguide på svenska</a><a href={basePath+publicSite.guides.nl} lang="nl">Koopgids in het Nederlands</a>{review&&<a href={agencyPage}>{tr("For estate agents")}</a>}<a href="#faq">{tr("FAQ")}</a><a href={basePath+publicSite.developers[lang]}>{tr("For developers")}</a><span>© OffplanDevelopments</span></footer>
  <dialog className={detail?"caseDialog":wishOpen?"wishlistDialog":undefined} ref={dialog} onCancel={close} onClick={e=>{if(e.target===dialog.current)close()}} aria-label={detail?.name} aria-labelledby={wishOpen?"wishlist-heading":kind?"enquiry-title":undefined}><div className="modal"><button onClick={close} className="dismiss" aria-label={tr("Close")}><X/></button>{wishOpen?<Wishlist review={review} projectChoices={requestedProjects} onSuccess={()=>{setEnquirySent(true);pauseSearchHelp(90)}}/>:detail?<div className="caseScroll" key={detail.id} role="region" aria-label={detail.name} tabIndex={0}><img className="detailPhoto" src={basePath+"project-images/"+detail.image+".webp"} alt={tr("Developer supplied image")}/><div className="inside"><small>{tr("DEVELOPMENT ·")} {tr(detail.country).toUpperCase()}</small><h2>{detail.name}</h2><a className="textlink projectPageLink" href={basePath+projectPage(detail.slug,lang)}>{tr("Shareable project details")}</a><p><MapPin size={15}/> {tr(detail.town)} · {tr(detail.region)}</p><div className="facts"><span><Building2/>{tr(detail.type)}</span><span><BedDouble/>{tr(detail.bedrooms)}</span><span><Ruler/>{tr(detail.area)}</span></div><div className="tabs">{["Overview","Price list","Floor plan","Area guide"].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{tr(t)}</button>)}</div><SourceProjectContent project={detail} tab={tab} openAreaGuide={()=>setTab("Area guide")} onUnitReserve={unitId=>{setReservationUnitId(unitId);openForm("Reservation",[detail.id])}} onUnitInterest={unitId=>{setPreferences(current=>{const previous=current[detail.id]||emptyPreferences;return {...current,[detail.id]:{...previous,units:[...new Set([...(previous.units||[]),unitId])]}}});openForm("Buyer",[detail.id])}}/><ProjectEnquiry
     projectName={detail.name}
     projectCode={detail.code}

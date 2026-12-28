@@ -1,0 +1,92 @@
+{
+  "SH-TRIUMPH": {
+    "completion": {
+      "en": "Estimated end 2030 – mid 2031",
+      "sv": "Beräknat slutet av 2030 – mitten av 2031",
+      "nl": "Verwacht eind 2030 – medio 2031",
+      "es": "Previsto finales de 2030 – mediados de 2031",
+      "fr": "Prévu fin 2030 – mi-2031",
+      "pt": "Previsto final de 2030 – meados de 2031"
+    }
+  },
+  "SH-HILFORD": {
+    "completion": {
+      "en": "Estimated late 2027 – early 2028",
+      "sv": "Beräknat slutet av 2027 – början av 2028",
+      "nl": "Verwacht eind 2027 – begin 2028",
+      "es": "Previsto finales de 2027 – principios de 2028",
+      "fr": "Prévu fin 2027 – début 2028",
+      "pt": "Previsto final de 2027 – início de 2028"
+    }
+  },
+  "SH-TORRE": {
+    "completion": {
+      "en": "Estimated late 2026 – early 2027",
+      "sv": "Beräknat slutet av 2026 – början av 2027",
+      "nl": "Verwacht eind 2026 – begin 2027",
+      "es": "Previsto finales de 2026 – principios de 2027",
+      "fr": "Prévu fin 2026 – début 2027",
+      "pt": "Previsto final de 2026 – início de 2027"
+    }
+  },
+  "SH-NOA-VJ": {
+    "completion": {
+      "en": "Estimated late 2027 – early 2028",
+      "sv": "Beräknat slutet av 2027 – början av 2028",
+      "nl": "Verwacht eind 2027 – begin 2028",
+      "es": "Previsto finales de 2027 – principios de 2028",
+      "fr": "Prévu fin 2027 – début 2028",
+      "pt": "Previsto final de 2027 – início de 2028"
+    }
+  },
+  "SH-XIRIVELLA": {
+    "completion": {
+      "en": "Estimated late 2028 – early 2029",
+      "sv": "Beräknat slutet av 2028 – början av 2029",
+      "nl": "Verwacht eind 2028 – begin 2029",
+      "es": "Previsto finales de 2028 – principios de 2029",
+      "fr": "Prévu fin 2028 – début 2029",
+      "pt": "Previsto final de 2028 – início de 2029"
+    }
+  },
+  "SH-AMAREA": {
+    "completion": {
+      "en": "Estimated late 2028 – early 2029",
+      "sv": "Beräknat slutet av 2028 – början av 2029",
+      "nl": "Verwacht eind 2028 – begin 2029",
+      "es": "Previsto finales de 2028 – principios de 2029",
+      "fr": "Prévu fin 2028 – début 2029",
+      "pt": "Previsto final de 2028 – início de 2029"
+    }
+  },
+  "SH-SIERRA": {
+    "completion": {
+      "en": "Estimated late 2026 – early 2027",
+      "sv": "Beräknat slutet av 2026 – början av 2027",
+      "nl": "Verwacht eind 2026 – begin 2027",
+      "es": "Previsto finales de 2026 – principios de 2027",
+      "fr": "Prévu fin 2026 – début 2027",
+      "pt": "Previsto final de 2026 – início de 2027"
+    }
+  },
+  "PT-NASCENTE": {
+    "note": {
+      "en": "Images are project renders. Layouts, finishes and outdoor or storage areas vary by home.",
+      "sv": "Bilderna är projektrenderingar. Planlösning, material samt ute- och förrådsytor varierar mellan bostäder.",
+      "nl": "De beelden zijn projectrenders. Indeling, afwerking en buiten- en bergruimte verschillen per woning.",
+      "es": "Las imágenes son renders del proyecto. La distribución, acabados y superficies exteriores o de almacenamiento varían según la vivienda.",
+      "fr": "Les images sont des rendus du programme. Plans, finitions et surfaces extérieures ou de rangement varient selon le logement.",
+      "pt": "As imagens são renders do projeto. Plantas, acabamentos e áreas exteriores ou de arrumação variam conforme a fração."
+    }
+  },
+  "PT-POENTE": {
+    "note": {
+      "en": "Images are project renders. Layouts, finishes and outdoor or storage areas vary by home.",
+      "sv": "Bilderna är projektrenderingar. Planlösning, material samt ute- och förrådsytor varierar mellan bostäder.",
+      "nl": "De beelden zijn projectrenders. Indeling, afwerking en buiten- en bergruimte verschillen per woning.",
+      "es": "Las imágenes son renders del proyecto. La distribución, acabados y superficies exteriores o de almacenamiento varían según la vivienda.",
+      "fr": "Les images sont des rendus du programme. Plans, finitions et surfaces extérieures ou de rangement varient selon le logement.",
+      "pt": "As imagens são renders do projeto. Plantas, acabamentos e áreas exteriores ou de arrumação variam conforme a fração."
+    }
+  }
+}

@@ -51,5 +51,13 @@
     "es": "es/proyectos/",
     "fr": "fr/programmes/",
     "pt": "pt/empreendimentos/"
+  },
+  "developers": {
+    "en": "en/for-developers/",
+    "sv": "sv/for-developers/",
+    "nl": "nl/for-developers/",
+    "es": "es/for-developers/",
+    "fr": "fr/for-developers/",
+    "pt": "pt/for-developers/"
   }
 }

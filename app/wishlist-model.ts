@@ -9,14 +9,14 @@ export const wishFeatures=[
  {id:'parking',label:'Parking',image:''},
 ] as const;
 export const purposeOptions=['Holiday home','Longer stays','Personal use and rental','Rental investment','Not sure yet'] as const;
-export type WishBrief={role:'buyer'|'agent';purpose:string;countries:string[];towns:string[];budget:string;bedrooms:number;features:Record<string,'nice'|'must'>};
-export const initialWish:WishBrief={role:'buyer',purpose:'Not sure yet',countries:[],towns:[],budget:'',bedrooms:0,features:{}};
+export type WishBrief={role:'buyer'|'agent';timing:string;purpose:string;countries:string[];towns:string[];budget:string;bedrooms:number;features:Record<string,'nice'|'must'>};
+export const initialWish:WishBrief={role:'buyer',timing:'Not sure yet',purpose:'Not sure yet',countries:[],towns:[],budget:'',bedrooms:0,features:{}};
 export const wishKey='offplan-wishlist-v2';
 export function readWish(value:unknown):WishBrief{
  if(!value||typeof value!=='object')return {...initialWish,features:{}};
  const v=value as Partial<WishBrief>;
  const list=(items:unknown,allowed:string[])=>Array.isArray(items)?[...new Set(allowed)].filter(x=>items.includes(x)):[];
- return {role:v.role==='agent'?'agent':'buyer',purpose:purposeOptions.includes(v.purpose as typeof purposeOptions[number])?v.purpose!:'Not sure yet',countries:list(v.countries,['Spain','Portugal']),towns:list(v.towns,projects.map(p=>p.town)),budget:['','250000','350000','500000','750000','1000000','1500000'].includes(v.budget||'')?v.budget||'':'',bedrooms:[0,1,2,3].includes(v.bedrooms||0)?v.bedrooms||0:0,features:Object.fromEntries(wishFeatures.filter(f=>v.features?.[f.id]==='nice'||v.features?.[f.id]==='must').map(f=>[f.id,v.features![f.id]]))};
+ return {timing:['Not sure yet','Within 3 months','Within 6 months','Within 12 months','Just exploring'].includes(v.timing||'')?v.timing!:'Not sure yet',role:v.role==='agent'?'agent':'buyer',purpose:purposeOptions.includes(v.purpose as typeof purposeOptions[number])?v.purpose!:'Not sure yet',countries:list(v.countries,['Spain','Portugal']),towns:list(v.towns,projects.map(p=>p.town)),budget:['','250000','350000','500000','750000','1000000','1500000'].includes(v.budget||'')?v.budget||'':'',bedrooms:[0,1,2,3].includes(v.bedrooms||0)?v.bedrooms||0:0,features:Object.fromEntries(wishFeatures.filter(f=>v.features?.[f.id]==='nice'||v.features?.[f.id]==='must').map(f=>[f.id,v.features![f.id]]))};
 }
 export function wishResults(brief:WishBrief){
  return projects.filter(p=>isResidential(p)||(brief.purpose==='Rental investment'&&p.category==='Tourist apartments')).flatMap(project=>{

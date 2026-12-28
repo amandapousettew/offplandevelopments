@@ -10,7 +10,7 @@ From the repository root:
 
     node backend/dev.cjs
 
-Open http://127.0.0.1:8782 and use **Open local administrator preview**. This creates the owner account and nine project records. No sample units or buyer records are added. Data persists in `.wrangler/portal-local` on this computer.
+Open http://127.0.0.1:8782 and use **Open local administrator preview**. This creates the owner account and eleven project records. No sample units or buyer records are added. Data persists in `.wrangler/portal-local` on this computer.
 
 The launcher creates an ignored `backend/.dev.vars` file containing a random local setup key, with owner-only file permissions. Do not commit this file or local database state. The development administrator shortcut requires both local-development configuration and a loopback URL. It is unavailable on public server addresses.
 
@@ -33,6 +33,7 @@ There is no password or public sign-up flow. To sign in again after session expi
 ## Tests
 
     node backend/tests/portal.test.cjs
+    node backend/tests/sales.test.cjs
     node_modules/.bin/tsc --noEmit --incremental false
     node_modules/.bin/wrangler deploy --dry-run --config backend/wrangler.jsonc
 
@@ -42,6 +43,7 @@ For native Worker/D1 and browser checks, start a separate local test state:
 
     OFFPLAN_LOCAL_PORT=8783 OFFPLAN_LOCAL_STATE=/tmp/offplan-portal-qa-state node backend/dev.cjs
     node backend/tests/portal-browser.cjs
+    node backend/tests/sales-browser.cjs
 
 Configure OFFPLAN_BROWSER_MODULE and OFFPLAN_CHROME_PATH if Playwright Core / Chrome are installed elsewhere. Screenshots default to ignored `.wrangler/portal-test-output`; OFFPLAN_QA_OUTPUT can override that location.
 
@@ -54,3 +56,26 @@ The browser suite uses synthetic `example.invalid` contacts in the isolated test
 After an owner-controlled Cloudflare account exists: authenticate the CLI, create D1, apply `backend/migrations` to a staging database and set a random BOOTSTRAP_TOKEN as a server secret. Call `/api/bootstrap` once from the same origin with the bearer setup key to initialise the owner and catalogue. Remove the bootstrap secret after setup. Initial owner email is configured in ADMIN_EMAIL. Deploy and test real accounts over HTTPS before using customer records.
 
 Keep the original GitHub Pages frontend separate until the server address and inquiry integration are explicitly configured. The older `app/partners` Site-specific adapter is not used by this standalone backend.
+
+## Sales workspace additions (28 December 2026)
+
+Implemented and locally tested, not a deployed shared service:
+
+- Buyer qualification: budget, bedrooms, buying timeline, intended use, source/campaign, pipeline phase and activity notes.
+- Temporary unit holds: agents request; administrators approve/release/decline. Expiring holds are separate from developer source stock. A database constraint and transactional guards prevent two approved holds on the same unit. Check the developer permits a hold before approving it.
+- Personal buyer packs: select imported units, review published facts, then an administrator issues a seven-day private link. Republish replaces the token; revoke disables it. Tokens are hashed at rest and removed from the viewer URL. Links grant access to anyone holding them: deliver privately. Buyer email, internal notes and restricted document links are excluded.
+- Pack engagement is optional: opens/plan clicks are recorded only after the buyer checks the sharing option. An explicit follow-up request creates a next activity without replacing an existing task. These are interaction counts, not unique-person analytics.
+- Document checklists: metadata, due dates and restricted HTTPS references. Signed is a manually verified administrator status; there is no electronic signature service or file upload.
+- Confirmed sales: an administrator records a verified agreement and amount against the current unit version. Unit stock, lead stage, pipeline, hold release and audit update atomically. No payment is taken; no contract is signed by this action. Source imports and legacy lead stages remain separate and do not imply a sale.
+- Reporting: actual introductions, qualification, approved holds and recorded sales/property values; manually entered campaign spend. No invented performance or commission revenue.
+- Present mode: project photographs, published plans/payment information and imported inventory, with an optional full-screen view.
+
+### Optional AI reply drafting
+
+The server adapter calls OpenAI Responses only when both `OPENAI_API_KEY` (server secret) and `AI_MODEL` (a model available to your account) are configured. No provider is configured by default. It sends first name and public project facts only, asks for a draft, uses `store:false`, and never sends the resulting message to the buyer. Review accuracy and suitability before copying. Production use requires your provider account, cost controls and data handling review. There is no autonomous AI agent, image restyling or auto-reply integration.
+
+### Boundaries and rollout
+
+Public enquiry forms currently use the existing email form service. They do **not** enter this CRM automatically. Meta/portal intake, messaging providers, scheduled notifications, private file storage, e-signatures, Google Drive sync, commission accounting and a production connection to the public site remain separate work. See [the capability matrix](CAPABILITIES.md) for precise status and next actions.
+
+Use a separate staging D1 database, run both migrations, exercise two agent accounts and administrator approvals over HTTPS, and verify backups/recovery before using real customer records. Publishing the repository to GitHub does not deploy this Worker or its database.

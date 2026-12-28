@@ -1,0 +1,12 @@
+const path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=require(process.env.OFFPLAN_BROWSER_MODULE||path.resolve(__dirname,'../../qa/node_modules/playwright-core'));
+const base=process.env.OFFPLAN_PUBLIC_QA_URL||'http://127.0.0.1:8766/offplandevelopments/';
+(async()=>{const browser=await chromium.launch({executablePath:process.env.OFFPLAN_CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true}),page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await page.goto(base+'?lang=en&wishlist=1');await page.locator('.wishTiming select').selectOption('Within 6 months');
+ await page.getByRole('button',{name:'Continue',exact:true}).click();await page.getByRole('button',{name:'Continue',exact:true}).click();await page.getByRole('button',{name:'See suggested projects',exact:true}).click();
+ const picks=page.locator('.wishResults input[type=checkbox]');await picks.nth(0).check();await picks.nth(1).check();await page.locator('.projectComparison').waitFor();assert.equal(await page.locator('.projectComparison thead th').count(),3);
+ for(const width of [390,768,1440]){await page.setViewportSize({width,height:1000});assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),width);assert(await page.locator('.comparisonScroll').isVisible())}
+ await page.evaluate(()=>document.body.classList.add('printingComparison'));await page.emulateMedia({media:'print'});assert(await page.locator('.projectComparison').isVisible());assert(!await page.locator('.wishContactPrompt').isVisible());await page.emulateMedia({media:'screen'});await page.evaluate(()=>document.body.classList.remove('printingComparison'));
+ await page.getByRole('button',{name:/Send my shortlist/}).click();await page.locator('dialog .wishSummary summary').click();assert((await page.locator('dialog').innerText()).includes('Within 6 months'));assert.equal(await page.locator('dialog input[type=checkbox]:checked').count()>=2,true);
+ await page.reload();await page.locator('.wishTiming select').waitFor();assert.equal(await page.locator('.wishTiming select').inputValue(),'Within 6 months');assert.deepEqual(errors,[]);await browser.close();console.log(JSON.stringify({comparison:true,selectedProjects:true,timeline:true,savedPreferences:true,printLayout:true,mobile:true,errors}));
+})().catch(e=>{console.error(e);process.exit(1)});

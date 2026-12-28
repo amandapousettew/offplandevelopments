@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Check,ChevronLeft,CarFront} from 'lucide-react';
 import {useLanguage} from './language';
 import {projects} from './catalog';
+import {ProjectComparison} from './project-comparison';
 import {emptyPreferences} from './project-enquiry';
 import {EnquiryForm,type ListedProject} from './enquiry-form';
 import publicSite from './public-site.json';
@@ -20,7 +21,7 @@ export function Wishlist({review,projectChoices,onSuccess}:{review:boolean;proje
  const towns=[...new Set(projects.filter(p=>!brief.countries.length||brief.countries.includes(p.country)).map(p=>p.town))];
  const titles=['How will you use your home?','Where would you like to buy?','What matters most to you?','Your project shortlist'];
  const toggle=(values:string[],v:string)=>values.includes(v)?values.filter(x=>x!==v):[...values,v];
- const summary=[tr('My home search'),tr(brief.role==='agent'?'I’m searching for a client':'I’m searching for myself'),tr('How will you use it?')+': '+tr(brief.purpose),tr('Country')+': '+(brief.countries.map(tr).join(', ')||tr('Open to suggestions')),tr('Area')+': '+(brief.towns.join(', ')||tr('Open to suggestions')),tr('Budget')+': '+(brief.budget?tr('Up to ')+price(Number(brief.budget)):tr('Any price')),tr('Bedrooms')+': '+(brief.bedrooms?brief.bedrooms+'+':tr('Any')),tr('Must have')+': '+wishFeatures.filter(f=>brief.features[f.id]==='must').map(f=>tr(f.label)).join(', '),tr('Nice to have')+': '+wishFeatures.filter(f=>brief.features[f.id]==='nice').map(f=>tr(f.label)).join(', ')].join('\n');
+ const summary=[tr('My home search'),tr(brief.role==='agent'?'I’m searching for a client':'I’m searching for myself'),tr('How will you use it?')+': '+tr(brief.purpose),tr('Buying timeline')+': '+tr(brief.timing),tr('Country')+': '+(brief.countries.map(tr).join(', ')||tr('Open to suggestions')),tr('Area')+': '+(brief.towns.join(', ')||tr('Open to suggestions')),tr('Budget')+': '+(brief.budget?tr('Up to ')+price(Number(brief.budget)):tr('Any price')),tr('Bedrooms')+': '+(brief.bedrooms?brief.bedrooms+'+':tr('Any')),tr('Must have')+': '+wishFeatures.filter(f=>brief.features[f.id]==='must').map(f=>tr(f.label)).join(', '),tr('Nice to have')+': '+wishFeatures.filter(f=>brief.features[f.id]==='nice').map(f=>tr(f.label)).join(', ')].join('\n');
  return <div className="wishlistFlow">
   <p className="eyeline">{tr('FIND YOUR HOME')}</p>
   <div className="wishProgress" aria-label={tr('Search progress')}>{titles.map((title,i)=><span key={title} aria-current={step===i+1?'step':undefined} className={step>=i+1?'reached':''}><b>{i+1}</b><span>{tr(['Your plans','Location','Priorities','Shortlist'][i])}</span></span>)}</div>
@@ -29,6 +30,7 @@ export function Wishlist({review,projectChoices,onSuccess}:{review:boolean;proje
    <div className="wishRole" role="group" aria-label={tr('Who are you searching for?')}>{(['buyer','agent'] as const).map(role=><button type="button" key={role} aria-pressed={brief.role===role} onClick={()=>update({role})}>{tr(role==='agent'?'I’m searching for a client':'I’m searching for myself')}</button>)}</div>
    <p>{tr('Choose the option closest to your plans. You can change it later.')}</p>
    <div className="wishOptions">{purposeOptions.map(purpose=><button type="button" key={purpose} aria-pressed={brief.purpose===purpose} onClick={()=>update({purpose})}>{tr(purpose)}{brief.purpose===purpose&&<Check size={18}/>}</button>)}</div>
+   <label className="wishTiming">{tr('Buying timeline')}<select value={brief.timing} onChange={event=>update({timing:event.target.value})}>{['Not sure yet','Within 3 months','Within 6 months','Within 12 months','Just exploring'].map(timing=><option key={timing} value={timing}>{tr(timing)}</option>)}</select></label>
   </>}
   {step===2&&<>
    <p>{tr('Choose either country, both, or leave your options open.')}</p>
@@ -48,6 +50,7 @@ export function Wishlist({review,projectChoices,onSuccess}:{review:boolean;proje
    <p className="fine">{tr('Starting prices are not quotes for every layout. Availability, final prices and unconfirmed features need a team check.')}</p>
    {results.length? <div className="wishResults">{(all?results:results.slice(0,3)).map(({project,amount,check})=><article key={project.id}><img loading="lazy" src={basePath+'project-images/'+project.image+'.webp'} alt={project.name}/><div><p className="fine">{project.town} · {tr(project.country)}</p><h3>{project.name}</h3><strong>{amount===null?tr('Price on request'):tr('From ')+price(amount)}</strong><p className="wishCheck">{check.length?tr('To confirm: ')+check.map(tr).join(', '):tr('Fits your selected filters')}</p><div className="wishResultActions"><label><input type="checkbox" checked={picked.includes(project.id)} onChange={e=>setSelected(current=>e.target.checked?[...new Set([...current,project.id])]:current.filter(id=>id!==project.id))}/>{tr('Add to my shortlist')}</label><a href={basePath+publicSite.projectPrefixes[lang]+project.slug+'/'} target="_blank" rel="noopener noreferrer">{tr('Project details')} ↗</a></div></div></article>)}</div>:<div className="notice"><h3>{tr('No published options fit these filters yet.')}</h3><p>{tr('Adjust your preferences or send us your brief. We can check further options with the developers.')}</p></div>}
    {results.length>3&&<button type="button" className="textlink" onClick={()=>setAll(!all)}>{tr(all?'Show fewer':'Show all suggestions')} ({results.length})</button>}
+   {picked.length>1&&<ProjectComparison results={results.filter(r=>picked.includes(r.project.id))}/>}
    <div className="wishContactPrompt"><h3>{tr('Let’s check the details together.')}</h3><p>{tr('Send your shortlist and preferences. Our team will check current availability and help you compare your options.')}</p><button className="pill dark" type="button" onClick={()=>setContact(true)}>{tr(picked.length?'Send my shortlist':'Send my search brief')}{picked.length>0&&' ('+picked.length+')'}</button><p className="fine">{tr('Your preferences are saved on this device. Contact details are only requested when you send.')}</p></div>
   </>}
   {step===4&&contact&&<EnquiryForm key={picked.join(',')} kind="Buyer" review={review} projects={projectChoices.filter(p=>eligibleIds.includes(p.id)).map(p=>({...p,preferences:emptyPreferences}))} initialIds={picked} initialMessage="" searchBrief={{text:summary,role:brief.role}} onSuccess={onSuccess}/>}

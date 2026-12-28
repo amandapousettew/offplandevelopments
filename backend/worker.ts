@@ -1,8 +1,10 @@
 import {z} from 'zod';
 import portal from './portal.html';
+import buyer from './buyer.html';
+import {handleSales,proposalAccess} from './sales';
 import catalog from '../app/project-data.json';
 import {importRowSchema} from '../app/stock-import';
-type Env={DB:D1Database;ADMIN_EMAIL:string;COMPANY_ID:string;COMPANY_NAME:string;BOOTSTRAP_TOKEN?:string;LOCAL_DEVELOPMENT?:string};
+type Env={DB:D1Database;ADMIN_EMAIL:string;COMPANY_ID:string;COMPANY_NAME:string;BOOTSTRAP_TOKEN?:string;LOCAL_DEVELOPMENT?:string;OPENAI_API_KEY?:string;AI_MODEL?:string};
 type Identity={id:string;email:string;name:string;company:string;role:'admin'|'agent';session:string};
 const email=z.string().trim().email().max(254).transform(s=>s.toLowerCase()),projectCode=z.string().min(1).max(85),role=z.enum(['admin','agent']);
 const epoch=()=>Math.floor(Date.now()/1000),token=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('');
@@ -93,6 +95,7 @@ async function importStock(r:Request,e:Env,u:Identity){
 async function handle(r:Request,e:Env):Promise<Response>{
  const url=new URL(r.url),path=url.pathname;
  if(path==='/'&&r.method==='GET')return new Response(portal,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
+ if(path==='/buyer'&&r.method==='GET')return new Response(buyer,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
  if(path==='/health'&&r.method==='GET')return json({ok:true,mode:local(r,e)?'local':'server'});
  if(!path.startsWith('/api/'))return fail(404,'Not found');
  if(!['GET','POST'].includes(r.method))return fail(405,'Method not allowed');
@@ -105,9 +108,11 @@ async function handle(r:Request,e:Env):Promise<Response>{
   if(!e.BOOTSTRAP_TOKEN)return fail(503,'Local setup key missing');
   const headers=new Headers(r.headers);headers.set('Authorization','Bearer '+e.BOOTSTRAP_TOKEN);return bootstrap(new Request(r.url,{method:'POST',headers,body:'{}'}),e);
  }
+ if(path==='/api/proposal-access'&&r.method==='POST')return proposalAccess(r,e);
  if(path==='/api/bootstrap'&&r.method==='POST')return bootstrap(r,e);
  if(path==='/api/session'&&r.method==='POST')return exchange(r,e);
  const u=await identity(r,e);if(!u)return fail(401,'Sign in with an invitation link');
+ const sales=await handleSales(r,e,u,{allowed:code=>projectAllowed(e,u,code)});if(sales)return sales;
  if(path==='/api/workspace'&&r.method==='GET')return workspace(e,u);
  if(path==='/api/logout'&&r.method==='POST'){await e.DB.prepare('DELETE FROM portal_sessions WHERE hash=?').bind(u.session).run();const response=json({ok:true});response.headers.set('Set-Cookie',cookie(r,e,'',true));return response}
  if(path==='/api/leads'&&r.method==='POST')return createLead(r,e,u);
@@ -120,4 +125,4 @@ async function handle(r:Request,e:Env):Promise<Response>{
  return fail(404,'Not found');
 }
 export default{async fetch(r:Request,e:Env){let response:Response;try{response=await handle(r,e)}catch{response=fail(400,'Request could not be completed')}
- response.headers.set('X-Content-Type-Options','nosniff');response.headers.set('Referrer-Policy','no-referrer');response.headers.set('X-Frame-Options','DENY');response.headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");return response}};
+ response.headers.set('X-Content-Type-Options','nosniff');response.headers.set('Referrer-Policy','no-referrer');response.headers.set('X-Frame-Options','DENY');response.headers.set('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: https://amandapousettew.github.io; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");return response}};

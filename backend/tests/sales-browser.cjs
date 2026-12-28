@@ -1,0 +1,28 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=require(process.env.OFFPLAN_BROWSER_MODULE||path.resolve(__dirname,'../../../qa/node_modules/playwright-core'));
+const base=process.env.OFFPLAN_QA_URL||'http://127.0.0.1:8783',out=process.env.OFFPLAN_QA_OUTPUT||path.resolve(__dirname,'../../.wrangler/portal-test-output');
+(async()=>{
+ fs.mkdirSync(out,{recursive:true});
+ const browser=await chromium.launch({executablePath:process.env.OFFPLAN_CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+ const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await page.goto(base);await page.locator('#dev-admin').click();await page.locator('#workspace').waitFor();
+ async function post(url,body){const r=await context.request.post(base+url,{data:body,headers:{Origin:base}});assert(r.ok(),url+': '+await r.text());return r.json()}
+ const stamp=Date.now(),unit='SALES-'+stamp,project='PT-POENTE';
+ await post('/api/import',{project,file:'synthetic-sales-qa.xlsx',priceBasis:'advertised',rows:[{ref:unit,price:315000,status:'Available',version:0}]});
+ const lead=(await post('/api/leads',{project,buyer:'Sales QA '+stamp,email:'sales-'+stamp+'@example.invalid'})).id;
+ await page.reload();await page.locator('[data-tab=sales]').click();await page.locator('#sales-lead').selectOption(lead);
+ await page.locator('#brief-form [name=budget]').fill('400000');await page.locator('#brief-form [name=bedrooms]').fill('2');await page.locator('#brief-form [name=phase]').selectOption('Qualified');await page.locator('#brief-form [name=source]').fill('QA referral');await page.locator('#brief-form [name=timing]').fill('Within 6 months');
+ let saved=page.waitForResponse(r=>r.url().endsWith('/api/sales/brief'));await page.locator('#brief-form button[type=submit],#brief-form button:not([type])').first().click();assert.equal((await saved).status(),200);await page.waitForFunction(()=>!busy);
+ await page.locator('#sales-lead').selectOption(lead);await page.locator('#note-form textarea').fill('Synthetic follow-up note');saved=page.waitForResponse(r=>r.url().endsWith('/api/sales/note'));await page.locator('#note-form button').click();assert.equal((await saved).status(),200);await page.waitForFunction(()=>!busy);
+ await page.locator('#sales-lead').selectOption(lead);await page.locator('#hold-form [name=unit]').selectOption(unit);saved=page.waitForResponse(r=>r.url().endsWith('/api/sales/hold'));await page.locator('#hold-form button').click();assert.equal((await saved).status(),201);await page.waitForFunction(()=>!busy);const hold=(await(await context.request.get(base+'/api/sales/workspace')).json()).holds.find(h=>h.lead_id===lead);
+ saved=page.waitForResponse(r=>r.url().endsWith('/api/sales/hold-decision'));await page.locator('[data-decision="'+hold.id+'"][data-status=Approved]').click();assert.equal((await saved).status(),200);await page.waitForFunction(()=>!busy);
+ await page.locator('[data-tab=proposals]').click();await page.locator('#proposal-form [name=lead]').selectOption(lead);await page.locator('#proposal-form [name=title]').fill('QA private homes');await page.locator('#proposal-form [name=home][value="'+project+'|'+unit+'"]').check();saved=page.waitForResponse(r=>r.url().endsWith('/api/sales/proposal'));await page.locator('#proposal-form button').click();const proposal=(await(await saved).json()).id;await page.waitForFunction(()=>!busy);
+ saved=page.waitForResponse(r=>r.url().endsWith('/api/sales/publish'));await page.locator('[data-publish="'+proposal+'"]').click();const link=(await(await saved).json()).url;await page.waitForFunction(()=>!busy);
+ const buyerContext=await browser.newContext({viewport:{width:390,height:844}}),buyer=await buyerContext.newPage();buyer.on('pageerror',e=>errors.push(String(e)));await buyer.goto(link);await buyer.locator('#content').waitFor({state:'visible'});assert(!buyer.url().includes('#'));assert((await buyer.locator('#homes').innerText()).includes('On hold'));assert(!await buyer.evaluate(()=>document.documentElement.scrollWidth>innerWidth));assert(!(await buyer.locator('body').innerText()).includes('@example.invalid'));
+ await buyer.locator('#interest').click();await buyer.locator('#interest:disabled').waitFor();await buyer.screenshot({path:path.join(out,'sales-private-buyer-pack-mobile.png')});
+ await page.locator('[data-tab=documents]').click();await page.locator('#document-form [name=lead]').selectOption(lead);await page.locator('#document-form [name=label]').fill('QA reservation agreement');saved=page.waitForResponse(r=>r.url().endsWith('/api/sales/document'));await page.locator('#document-form button').click();assert.equal((await saved).status(),200);await page.waitForFunction(()=>!busy);
+ for(const tab of ['sales','proposals','documents','reporting','present']){
+  await page.locator('[data-tab='+tab+']').click();for(const width of [390,768,1440]){await page.setViewportSize({width,height:1000});assert(!await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),tab+' at '+width)}
+ }
+ await page.locator('[data-tab=present]').click();await page.locator('#present-project').selectOption(project);await page.screenshot({path:path.join(out,'sales-present-mode.png')});assert.deepEqual(errors,[]);await browser.close();console.log(JSON.stringify({nativeWorker:true,realD1:true,brief:true,notes:true,holdApproval:true,privateBuyerPack:true,fragmentRemoved:true,followupRequest:true,documents:true,reporting:true,presentMode:true,mobile:true,errors}));
+})().catch(e=>{console.error(e);process.exit(1)});

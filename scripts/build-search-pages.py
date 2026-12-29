@@ -395,14 +395,21 @@ def unit_cards(project, lang):
     def area(value):
         return str(value).replace(".", "," if lang != "en" else ".") + " m²"
     for unit in homes:
-        values = [(tr(lang,"Bedrooms"),str(unit["bedrooms"])),(tr(lang,"Bathrooms"),str(unit["bathrooms"])),
-                  (tr(lang,"Usable area"),area(unit["usableArea"])),(tr(lang,"Balcony"),area(unit["balconyArea"])),
-                  (WEBSITE_COPY[lang]["floor"],tr(lang,unit["level"])),(tr(lang,"Parking"),tr(lang,"Included"))]
+        values = [(tr(lang,"Bedrooms"),str(unit["bedrooms"])),
+                  (tr(lang,unit.get("areaLabel","Usable area")),area(unit["usableArea"])),(tr(lang,unit.get("outdoorLabel","Balcony")),area(unit["balconyArea"])),
+                  (WEBSITE_COPY[lang]["floor"],tr(lang,unit["level"]))]
+        if unit["bathrooms"] is not None:
+            values.append((tr(lang,"Bathrooms"),str(unit["bathrooms"])))
+        if unit["parking"]:
+            values.append((tr(lang,"Parking"),tr(lang,"Included")))
+        if unit.get("grossArea"):
+            values.append((tr(lang,"Gross construction area"),area(unit["grossArea"])))
+        plan_link = link(path_to("project-plans/"+unit["plan"]+".png"),tr(lang,"Floor plan")) if unit.get("plan") else ""
         if unit["storageArea"] is not None:
             values.append((tr(lang,"Storage"),area(unit["storageArea"])))
         note = paragraph(tr(lang,"Ask us for the confirmed terrace and storage specification."),"meta") if unit["terrace"] else ""
         details = ''.join(f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>' for label,value in values)
-        cards.append(f'<article class="unitCard"><img loading="lazy" src="{path_to("project-images/"+unit["image"]+".webp")}" alt="{escape(tr(lang,"Illustrative project render"))}"><div><h3>{escape(tr(lang,unit["name"]))}</h3><strong>{money(unit["price"],lang)}</strong><dl>{details}</dl>{note}<div class="unitActions"><a class="button" href="{catalogue_url(lang, reserve=unit["id"])}">{escape(tr(lang,"Reserve this home"))}</a><a href="#enquiry" data-unit="{unit["id"]}">{escape(tr(lang,"Ask about this home"))}</a></div></div></article>')
+        cards.append(f'<article class="unitCard"><img loading="lazy" src="{path_to("project-images/"+unit["image"]+".webp")}" alt="{escape(tr(lang,"Illustrative project render"))}"><div><h3>{escape(tr(lang,unit["name"]))}</h3><strong>{money(unit["price"],lang)}</strong><dl>{details}</dl>{note}<div class="unitActions">{plan_link}<a class="button" href="{catalogue_url(lang, reserve=unit["id"])}">{escape(tr(lang,"Reserve this home"))}</a><a href="#enquiry" data-unit="{unit["id"]}">{escape(tr(lang,"Ask about this home"))}</a></div></div></article>')
     return section(tr(lang,"Featured homes in this development"),'<div class="unitCards">'+''.join(cards)+'</div>')
 
 

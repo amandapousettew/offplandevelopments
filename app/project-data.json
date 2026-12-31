@@ -492,17 +492,6 @@
     "vatRate": null,
     "vatRateSource": "",
     "gallery": [
-      "casa-amarela-ext_01",
-      "casa-amarela-ext_02",
-      "casa-amarela-ext_03",
-      "casa-amarela-ext_04",
-      "casa-amarela-ext_05",
-      "casa-amarela-ext_06",
-      "casa-amarela-ext_08",
-      "casa-amarela-ext_10",
-      "casa-amarela-ext_11",
-      "casa-amarela-ext_12",
-      "casa-amarela-ext_13",
       "casa-amarela-010_t2",
       "casa-amarela-011_t2",
       "casa-amarela-01_t1",
@@ -524,7 +513,18 @@
       "casa-amarela-09_t1",
       "casa-amarela-09_t2",
       "casa-amarela-top_t1",
-      "casa-amarela-top_t2"
+      "casa-amarela-top_t2",
+      "casa-amarela-ext_01",
+      "casa-amarela-ext_02",
+      "casa-amarela-ext_03",
+      "casa-amarela-ext_04",
+      "casa-amarela-ext_05",
+      "casa-amarela-ext_06",
+      "casa-amarela-ext_08",
+      "casa-amarela-ext_10",
+      "casa-amarela-ext_11",
+      "casa-amarela-ext_12",
+      "casa-amarela-ext_13"
     ]
   }
 ]
